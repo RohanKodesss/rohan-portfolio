@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What a 24-hour deletion audit taught me about evidence | Rohan.Zes</title>
+<meta name="description" content="A deletion workflow can say complete while the data is still there. The lesson was not about models. It was about proof.">
+<meta name="author" content="Rohan Kumar">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://rohan-portfolio.vercel.app/journal/evidence-over-claims.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rohan.Zes">
+<meta property="og:title" content="What a 24-hour deletion audit taught me about evidence | Rohan.Zes">
+<meta property="og:description" content="A deletion workflow can say complete while the data is still there. The lesson was not about models. It was about proof.">
+<meta property="og:url" content="https://rohan-portfolio.vercel.app/journal/evidence-over-claims.html">
+<meta property="og:image" content="https://rohan-portfolio.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What a 24-hour deletion audit taught me about evidence | Rohan.Zes">
+<meta name="twitter:description" content="A deletion workflow can say complete while the data is still there. The lesson was not about models. It was about proof.">
+<meta name="twitter:image" content="https://rohan-portfolio.vercel.app/assets/img/og.jpg">
+
+<link rel="preload" href="../assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"What a 24-hour deletion audit taught me about evidence","description":"A deletion workflow can say complete while the data is still there. The lesson was not about models. It was about proof.","datePublished":"2026-10-25","dateModified":"2026-10-25","author":{"@type":"Person","name":"Rohan Kumar","alternateName":"Rohan.Zes"},"publisher":{"@type":"Person","name":"Rohan Kumar"},"mainEntityOfPage":"https://rohan-portfolio.vercel.app/journal/evidence-over-claims.html","keywords":"Ghost Data, AI, Data"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rohan-portfolio.vercel.app/"},{"@type":"ListItem","position":2,"name":"Journal","item":"https://rohan-portfolio.vercel.app/journal.html"},{"@type":"ListItem","position":3,"name":"What a 24-hour deletion audit taught me about evidence","item":"https://rohan-portfolio.vercel.app/journal/evidence-over-claims.html"}]}]}</script>
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  try {
+    if (sessionStorage.getItem('rz_seen') === '1') d.classList.add('rz-seen');
+  } catch (e) {}
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rz-reduced');
+  } catch (e) {}
+})();
+</script>
+<style>
+  html { background: #000; color-scheme: dark; }
+  body { margin: 0; background: #000; color: #f5f5f2; }
+  .preloader { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #000; }
+  html:not(.js) .preloader, html.rz-seen .preloader { display: none; }
+  .preloader__inner { width: min(100% - 48px, 420px); }
+  .preloader__mark { font-family: Georgia, serif; font-size: 72px; line-height: .9; color: #f5f5f2; }
+  .preloader__mark span { color: #c0c0c0; }
+  .preloader__name { margin: 12px 0 40px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+  .preloader__status { margin: 0 0 12px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+  .preloader__track { height: 1px; background: #292929; overflow: hidden; }
+  .preloader__track span { display: block; height: 100%; width: 0; background: #c0c0c0; transition: width .5s cubic-bezier(.22,1,.36,1); }
+</style>
+</head>
+<body class="page-article" data-page="journal">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 20 20"><path d="M17 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
+</svg>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <div class="preloader__mark">R<span>.</span>Z</div>
+    <p class="preloader__name">Rohan.Zes</p>
+    <p class="preloader__status" id="preloader-status">Initializing experience</p>
+    <div class="preloader__track"><span id="preloader-bar"></span></div>
+  </div>
+</div>
+
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="wordmark" href="../index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav__link" href="../work.html">Work</a><a class="site-nav__link" href="../about.html">About</a><a class="site-nav__link" href="../expertise.html">Expertise</a><a class="site-nav__link" href="../journey.html">Journey</a><a class="site-nav__link" href="../contact.html">Contact</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <button class="search-trigger" type="button" data-open-palette aria-label="Search the site (Command K)">
+        <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+        <span class="search-trigger__label">Search</span>
+        <kbd class="kbd">⌘K</kbd>
+      </button>
+      <a class="btn btn--primary btn--small header-cta" href="../contact.html">Let's talk <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      <button class="menu-trigger" type="button" data-open-menu aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<article class="article">
+  <div class="container container--article">
+    <header class="article__head">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="../journal.html">Journal</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Engineering</span>
+      </nav>
+      <div class="article__meta">
+        <span>25 October 2026</span>
+        <span>8 min read</span>
+        <span>Engineering</span>
+      </div>
+      <h1>What a 24-hour deletion audit taught me about evidence</h1>
+      <p class="article__excerpt">A deletion workflow can say complete while the data is still there. The lesson was not about models. It was about proof.</p>
+      <div class="article__byline">
+        <span class="article__avatar" aria-hidden="true">R</span>
+        <div><strong>Rohan Kumar</strong><span>Developer and creative technologist</span></div>
+      </div>
+    </header>
+
+    <div class="article__body">
+      <p>The brief for Ghost Data was simple to say and hard to prove: build an agent that checks whether a user&#39;s personal data was actually deleted. A workflow may report complete while records survive in a replica, a support attachment, a search index, an export, a log or a backup. A sync job may even bring something back.</p><p>The first temptation is to hand the whole problem to a model and ask for a verdict. That produces a confident paragraph and very little evidence. The second temptation is to write a rule for every case in the dataset. That produces a pipeline that looks accurate on the samples and has no idea what it is doing.</p><h2>Start with authorization, not systems</h2><p>Not every request is a deletion request. A marketing opt-out is not erasure. An access request is not erasure. The pipeline checks intent before it reads a single system. If the request is not authorized deletion, the answer is NOT_APPLICABLE and the step list is empty. That one gate prevents a whole class of destructive mistakes.</p><h2>Identity is a graph, not a row</h2><p>A user is not one email address. People change emails. Logs index old addresses by hash. Analytics cohorts keep a correlation key. The resolver had to reconstruct current and historical identifiers before it could search. The first version missed uppercase request emails. The second version missed old hashes. Both were identity bugs disguised as evidence bugs.</p><h2>Evidence has a timestamp</h2><p>A snapshot taken after the audit time is not evidence for the audit. The state reconstructor reads each resource up to audit_at. SQL snapshots run in an in-memory SQLite database so primary and failover tables can be compared without writing target data to disk. Logs are grouped by trace_id, because the lookup key and the resource id often sit on separate lines.</p><h2>A verdict is not a plan</h2><p>The output contract asked for ordered findings, remediation and verification. That is a different product from a classifier. A finding cites evidence. A remediation says what to delete, redact or anonymize. A verification says how to prove it afterwards. The compiler sorts them deterministically by phase, operation, system and resource, so the same case always produces the same sequence.</p><blockquote><p>A status label is a claim. Evidence is the product.</p></blockquote><h2>What the numbers actually say</h2><p>On the 32 public sample cases, the pipeline matched all 32 statuses. Field accuracy for phase, system, resource and operation was 100%. Step-level F1 was 70.74%, and exact sequence match was 6.25%. Those last two numbers are the honest ones. Classification was strong; step-level reconstruction was not solved. A 24-hour build should say that out loud.</p><p>The full run processed 518 requests in about 1.4 seconds. That number is real and also narrow: it is a fixed schema, a fixed evidence set and a local Python process. It is not a claim about a production data estate.</p><h2>The reusable lesson</h2><p>When a system makes a claim, build the smallest thing that can check the claim. Keep the model in the part where language helps. Keep the facts in code. Make the output explain itself. That pattern shows up in every project here, including the ones that have nothing to do with deletion.</p>
+    </div>
+
+    <footer class="article__foot">
+      <div class="article__tags"><ul class="tag-list"><li>Ghost Data</li><li>AI</li><li>Data</li></ul></div>
+      <div class="article__share">
+        <span class="section-label">Share</span>
+        <button class="copy-btn" type="button" data-copy-link><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="6" y="6" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 12V4h8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> <span>Copy link</span></button>
+        <a class="text-link" href="mailto:?subject=What%20a%2024-hour%20deletion%20audit%20taught%20me%20about%20evidence&body=https%3A%2F%2Frohan-portfolio.vercel.app%2Fjournal%2Fevidence-over-claims.html">Email <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      </div>
+    </footer>
+  </div>
+</article>
+
+<section class="section section--related-articles">
+  <div class="container">
+
+<div class="section-head section-head--left" data-reveal>
+  <div>
+    <p class="section-label">Keep reading</p>
+    <h2 class="section-title">More from the journal</h2>
+  </div>
+
+</div>
+    <div class="related-articles">
+
+        <a class="related-article" href="../journal/interface-is-architecture.html">
+          <span class="related-article__meta">Interface · 6 min read</span>
+          <span class="related-article__title">The interface is part of the architecture</span>
+          <span class="related-article__excerpt">On SmartPill, the hardest parts were not the CRUD routes. They were the empty state, the offline fallback and the sentence that tells the truth about notifications.</span>
+          <span class="related-article__arrow"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+        </a>
+        <a class="related-article" href="../journal/small-tools-sharp-edges.html">
+          <span class="related-article__meta">Building · 5 min read</span>
+          <span class="related-article__title">Small tools, sharp edges</span>
+          <span class="related-article__excerpt">Lurkr, RepoQuest and BillNest are narrow on purpose. The constraint is what makes them finishable, and what makes their limits visible.</span>
+          <span class="related-article__arrow"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+        </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__invite">
+        <p class="section-label">Next</p>
+        <h2>Let's build<br>something.</h2>
+        <a class="btn btn--dark" href="../contact.html">Start a conversation <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      </div>
+
+      <div class="site-footer__columns">
+        <div>
+          <p class="site-footer__heading">Pages</p>
+          <ul class="site-footer__list">
+            <li><a href="../work.html">Work</a></li><li><a href="../about.html">About</a></li><li><a href="../expertise.html">Expertise</a></li><li><a href="../journey.html">Journey</a></li><li><a href="../contact.html">Contact</a></li>
+            <li><a href="../lab.html">Lab</a></li><li><a href="../journal.html">Journal</a></li><li><a href="../resources.html">Resources</a></li><li><a href="../now.html">Now</a></li><li><a href="../resume.html">Résumé</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__heading">Elsewhere</p>
+          <ul class="site-footer__list">
+            <li><a href="https://github.com/RohanKodesss" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="https://www.linkedin.com/in/rohan-kodess" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="https://www.instagram.com/rohanzes.core" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="mailto:devrohanzes@gmail.com">Email <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__heading">Now</p>
+          <p class="site-footer__note">Open to work and collaborations. Based in India.</p>
+          <p class="site-footer__note">I read everything. I usually reply within a day or two.</p>
+          <a class="site-footer__email" href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__meta">
+      <span>© 2026 Rohan.Zes</span>
+      <span>Built by hand. No templates.</span>
+      <span>Press <kbd class="kbd">⌘K</kbd> to search</span>
+    </div>
+
+    <div class="site-footer__word" aria-hidden="true">Rohan<span>.</span>Zes</div>
+  </div>
+</footer>
+
+<div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+<button class="to-top" type="button" data-to-top aria-label="Back to top"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<dialog class="palette" id="palette" aria-labelledby="palette-title">
+  <div class="palette__panel">
+    <h2 class="sr-only" id="palette-title">Search Rohan.Zes</h2>
+    <div class="palette__search">
+      <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+      <input id="palette-input" type="search" placeholder="Search pages, projects, writing, resources" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="palette-results" aria-autocomplete="list" />
+      <kbd class="kbd">esc</kbd>
+    </div>
+    <div class="palette__results" id="palette-results" role="listbox" aria-label="Search results"></div>
+    <div class="palette__foot">
+      <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> navigate</span>
+      <span><kbd class="kbd">↵</kbd> open</span>
+      <span><kbd class="kbd">esc</kbd> close</span>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="menu-dialog" id="menu" aria-labelledby="menu-title">
+  <div class="menu-dialog__inner">
+    <div class="menu-dialog__top">
+      <a class="wordmark" href="../index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
+      <button class="menu-dialog__close" type="button" data-close-menu aria-label="Close menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+    </div>
+    <h2 class="sr-only" id="menu-title">All pages</h2>
+    <nav class="menu-dialog__nav" aria-label="All pages">
+      <a href="../work.html" style="--i:0"><span>Work</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../about.html" style="--i:1"><span>About</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../expertise.html" style="--i:2"><span>Expertise</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../journey.html" style="--i:3"><span>Journey</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../contact.html" style="--i:4"><span>Contact</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../lab.html" style="--i:5"><span>Lab</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../journal.html" style="--i:6"><span>Journal</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../resources.html" style="--i:7"><span>Resources</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../now.html" style="--i:8"><span>Now</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../resume.html" style="--i:9"><span>Résumé</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+    </nav>
+    <div class="menu-dialog__foot">
+      <a href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com</a>
+      <div>
+        <a href="https://github.com/RohanKodesss" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/rohan-kodess" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/rohanzes.core" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="quickview" id="quickview" aria-labelledby="quickview-title">
+  <div class="quickview__panel">
+    <button class="quickview__close" type="button" data-close-quickview aria-label="Close quick view"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+    <div id="quickview-body"></div>
+  </div>
+</dialog>
+<script src="../assets/js/site-data.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+<script>
+setTimeout(function () {
+  var d = document.documentElement;
+  if (!d.classList.contains('rz-ready')) {
+    d.classList.add('rz-ready', 'rz-seen');
+    document.body.classList.add('is-ready');
+    var p = document.getElementById('preloader');
+    if (p) p.remove();
+  }
+}, 4500);
+</script>
+</body>
+</html>

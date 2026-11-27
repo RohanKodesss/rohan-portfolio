@@ -1,1223 +1,545 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-base="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rohan Kumar — Front-end, mostly</title>
-<meta name="description" content="Rohan Kumar, a software developer in India turning ideas into working code. Projects, opinions and a way to say hi.">
-<meta property="og:title" content="Rohan Kumar — Front-end, mostly">
-<meta property="og:description" content="Rohan Kumar, a software developer in India turning ideas into working code. Projects, opinions and a way to say hi.">
+<title>Rohan.Zes: developer and creative technologist</title>
+<meta name="description" content="Rohan.Zes is the portfolio of Rohan Kumar, a developer and creative technologist in India building useful, thoughtful digital products from first sketch to live URL.">
+<meta name="author" content="Rohan Kumar">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://rohan-portfolio.vercel.app/">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#f2f2ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect width='8' height='8' fill='%23ffffff'/%3E%3Cpath d='M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v4H0zM7 2h1v4H7zM1 6h1v1H1zM6 6h1v1H6zM2 7h4v1H2zM2 2h1v2H2zM5 2h1v2H5zM2 5h1v1H2zM5 5h1v1H5zM3 6h2v1H3z' fill='%23000000'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap">
+<meta property="og:site_name" content="Rohan.Zes">
+<meta property="og:title" content="Rohan.Zes: developer and creative technologist">
+<meta property="og:description" content="Rohan.Zes is the portfolio of Rohan Kumar, a developer and creative technologist in India building useful, thoughtful digital products from first sketch to live URL.">
+<meta property="og:url" content="https://rohan-portfolio.vercel.app/">
+<meta property="og:image" content="https://rohan-portfolio.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rohan.Zes: developer and creative technologist">
+<meta name="twitter:description" content="Rohan.Zes is the portfolio of Rohan Kumar, a developer and creative technologist in India building useful, thoughtful digital products from first sketch to live URL.">
+<meta name="twitter:image" content="https://rohan-portfolio.vercel.app/assets/img/og.jpg">
+
+<link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"Rohan Kumar","alternateName":"Rohan.Zes","url":"https://rohan-portfolio.vercel.app","email":"devrohanzes@gmail.com","jobTitle":"Developer and creative technologist","address":{"@type":"PostalAddress","addressCountry":"IN"},"sameAs":["https://github.com/RohanKodesss","https://www.linkedin.com/in/rohan-kodess","https://www.instagram.com/rohanzes.core"]},{"@type":"WebSite","name":"Rohan.Zes","url":"https://rohan-portfolio.vercel.app","description":"Rohan.Zes is the portfolio of Rohan Kumar, a developer and creative technologist in India building useful, thoughtful digital products from first sketch to live URL."}]}</script>
 <script>
 (function () {
+  var d = document.documentElement;
+  d.classList.add('js');
   try {
-    var saved = localStorage.getItem('sp_t');
-    if (saved === 'dark' || saved === 'light') {
-      document.documentElement.dataset.theme = saved;
-    }
+    if (sessionStorage.getItem('rz_seen') === '1') d.classList.add('rz-seen');
+  } catch (e) {}
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rz-reduced');
   } catch (e) {}
 })();
 </script>
 <style>
-:root {
-  --bg: #f2f2ee;
-  --ink: #0a0a0a;
-  --mid: #8a8a86;
-  color-scheme: light;
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0a0a0a;
-    --ink: #f2f2ee;
-    --mid: #6f6f6b;
-    color-scheme: dark;
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0a0a0a;
-  --ink: #f2f2ee;
-  --mid: #6f6f6b;
-  color-scheme: dark;
-}
-
-html {
-  scroll-padding-top: env(safe-area-inset-top, 0px);
-  background: var(--bg);
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-}
-
-body {
-  background-color: var(--bg);
-  background-image: radial-gradient(var(--mid) 0.8px, transparent 1px);
-  background-size: 14px 14px;
-  background-position: 0 0;
-  color: var(--ink);
-  font-family: 'Space Mono', ui-monospace, Menlo, monospace;
-  font-size: 15px;
-  line-height: 1.65;
-  font-weight: 400;
-  overflow-x: hidden;
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 50;
-  background: repeating-linear-gradient(transparent 0 2px, rgba(128, 128, 128, 0.08) 2px 3px);
-}
-
-a {
-  color: inherit;
-}
-
-:focus-visible {
-  outline: 3px dashed var(--ink);
-  outline-offset: 3px;
-}
-
-/* Pixel icons */
-.ic {
-  width: 1em;
-  height: 1em;
-  fill: currentColor;
-  shape-rendering: crispEdges;
-  vertical-align: -0.12em;
-}
-
-/* Skip link */
-.skip {
-  position: fixed;
-  left: 8px;
-  top: -120px;
-  z-index: 200;
-}
-
-.skip:focus {
-  top: 8px;
-}
-
-/* Menu bar */
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  border-bottom: 3px solid var(--ink);
-  background: var(--bg);
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.bar a,
-.bar button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  border-right: 2px solid var(--ink);
-  padding: 10px 16px;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.bar .sp {
-  flex: 1;
-  min-width: 0;
-  border-right: 2px solid var(--ink);
-}
-
-.bar a:hover,
-.bar a.on,
-.bar button:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-#inv {
-  border-right: 0;
-}
-
-/* Page wipe */
-#wipe {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: var(--ink);
-  transform: translateX(-101%);
-  pointer-events: none;
-}
-
-#wipe.go {
-  animation: wp 0.65s steps(8) forwards;
-}
-
-@keyframes wp {
-  0% { transform: translateX(-101%); }
-  50% { transform: translateX(0); }
-  100% { transform: translateX(101%); }
-}
-
-/* Views */
-.view[hidden] {
-  display: none;
-}
-
-.view:not([hidden]) {
-  animation: in 0.5s steps(6);
-}
-
-@keyframes in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
-/* Layout */
-.wrap {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 0 18px 40px;
-}
-
-.g2 {
-  display: grid;
-  gap: 34px;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  align-items: start;
-}
-
-.row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-/* Windows */
-.win {
-  border: 3px solid var(--ink);
-  background: var(--bg);
-  box-shadow: 8px 8px 0 var(--ink);
-}
-
-.tt {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  border-bottom: 3px solid var(--ink);
-  padding: 4px 8px;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  background: repeating-linear-gradient(var(--ink) 0 1px, transparent 1px 4px);
-}
-
-.tt i {
-  width: 14px;
-  height: 14px;
-  flex: 0 0 auto;
-  border: 2px solid var(--ink);
-  background: var(--bg);
-}
-
-.tt span {
-  background: var(--bg);
-  padding: 0 8px;
-}
-
-.bd {
-  padding: 18px;
-}
-
-.bd p + p {
-  margin-top: 12px;
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 3px solid var(--ink);
-  background: var(--bg);
-  color: var(--ink);
-  font-family: 'Space Mono', ui-monospace, Menlo, monospace;
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  padding: 8px 14px;
-  cursor: pointer;
-  text-decoration: none;
-  box-shadow: 4px 4px 0 var(--ink);
-  transition: transform 0.1s, box-shadow 0.1s;
-}
-
-.btn:hover {
-  background: var(--ink);
-  color: var(--bg);
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--ink);
-}
-
-.btn[aria-disabled="true"] {
-  opacity: 0.45;
-  pointer-events: none;
-}
-
-/* Type */
-h1 {
-  font-family: 'Archivo Black', Impact, sans-serif;
-  font-size: clamp(2.9rem, 13vw, 8.5rem);
-  line-height: 0.9;
-  text-transform: uppercase;
-  letter-spacing: -0.02em;
-  margin: 14px 0 22px;
-}
-
-h1 em {
-  font-style: normal;
-  color: transparent;
-  -webkit-text-stroke: 3px var(--ink);
-}
-
-h2 {
-  font-family: 'Archivo Black', Impact, sans-serif;
-  font-size: clamp(1.6rem, 6vw, 2.6rem);
-  line-height: 1;
-  text-transform: uppercase;
-  margin-bottom: 12px;
-}
-
-.hi {
-  font-weight: 700;
-  font-size: 13px;
-}
-
-/* Lists */
-ul {
-  list-style: none;
-  padding: 0;
-}
-
-li {
-  padding-left: 1.6em;
-  position: relative;
-  margin: 4px 0;
-}
-
-li::before {
-  content: attr(data-m);
-  position: absolute;
-  left: 0;
-  font-weight: 700;
-}
-
-/* Hero */
-.hero {
-  position: relative;
-  padding-top: 30px;
-}
-
-.sticker {
-  position: absolute;
-  right: 0;
-  top: 6px;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--bg);
-  display: grid;
-  place-content: center;
-  text-align: center;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  line-height: 1.3;
-  z-index: 2;
-  animation: spin 14s linear infinite;
-}
-
-.sticker .ic {
-  display: block;
-  margin: 0 auto 2px;
-  font-size: 22px;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-.hero h1 span {
-  display: inline-block;
-  transition: transform 0.15s;
-}
-
-.hero h1 span:hover {
-  transform: rotate(-4deg) translateY(-6px);
-}
-
-#type {
-  font-size: clamp(1rem, 3.6vw, 1.35rem);
-  font-weight: 700;
-  min-height: 2em;
-}
-
-#type::after {
-  content: "█";
-  animation: bl 1s steps(2) infinite;
-  margin-left: 3px;
-}
-
-@keyframes bl {
-  50% { opacity: 0; }
-}
-
-/* Marquee */
-.mq {
-  border-top: 3px solid var(--ink);
-  border-bottom: 3px solid var(--ink);
-  overflow: hidden;
-  white-space: nowrap;
-  background: var(--ink);
-  color: var(--bg);
-  font-family: 'Archivo Black', Impact, sans-serif;
-  font-size: 1.25rem;
-  font-weight: 400;
-  text-transform: uppercase;
-  margin: 44px 0;
-}
-
-.mq div {
-  display: inline-block;
-  padding: 8px 0;
-  animation: mq 24s linear infinite;
-}
-
-@keyframes mq {
-  to { transform: translateX(-50%); }
-}
-
-/* Pause the decorative loops when the tab is hidden */
-html.is-paused .mq div,
-html.is-paused .sticker {
-  animation-play-state: paused;
-}
-
-/* Windows content */
-.about-btn {
-  margin-top: 18px;
-}
-
-.likes li.gap {
-  margin-top: 12px;
-}
-
-/* Contact */
-.contact {
-  margin-top: 44px;
-}
-
-.mail {
-  display: inline-block;
-  margin: 8px 0 16px;
-  font-family: 'Archivo Black', Impact, sans-serif;
-  font-size: clamp(1.1rem, 4.6vw, 1.9rem);
-  line-height: 1.2;
-  word-break: break-all;
-  text-decoration: none;
-}
-
-.mail:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-.contact-row {
-  margin-top: 0;
-}
-
-.socials {
-  margin-top: 18px;
-}
-
-/* Noscript fallback */
-.noscript-win {
-  margin-top: 44px;
-}
-
-/* Projects */
-.projects {
-  padding-top: 34px;
-}
-
-.projects h1 {
-  margin-bottom: 12px;
-}
-
-.projects .intro {
-  max-width: 34em;
-  margin-bottom: 34px;
-}
-
-#grid {
-  display: grid;
-  gap: 36px;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-}
-
-.card {
-  transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.card:nth-child(odd) {
-  transform: rotate(-1deg);
-}
-
-.card:nth-child(even) {
-  transform: rotate(0.8deg);
-}
-
-.card:hover {
-  transform: rotate(0) translate(-3px, -3px);
-  box-shadow: 13px 13px 0 var(--ink);
-}
-
-.year {
-  font-size: 12px;
-  font-weight: 700;
-  opacity: 0.7;
-}
-
-.card h3 {
-  font-family: 'Archivo Black', Impact, sans-serif;
-  font-size: 1.5rem;
-  line-height: 1.1;
-  text-transform: uppercase;
-  margin: 4px 0 10px;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin: 14px 0;
-}
-
-.tag {
-  border: 2px solid var(--ink);
-  padding: 0 7px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.note {
-  display: none;
-  border: 2px dashed var(--ink);
-  padding: 10px;
-  margin-top: 14px;
-  font-size: 13px;
-}
-
-.card.open .note {
-  display: block;
-  animation: in 0.3s steps(4);
-}
-
-.redo .ic {
-  transition: transform 0.15s;
-}
-
-.card.open .redo .ic {
-  transform: rotate(90deg);
-}
-
-/* The queue card: not a build, so it reads as a note */
-.card.upcoming {
-  border-style: dashed;
-}
-
-.card.upcoming .bd {
-  display: flex;
-  flex-direction: column;
-}
-
-.queue {
-  margin-top: 12px;
-}
-
-.queue li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 8px;
-}
-
-.queue-status {
-  display: inline-block;
-  border: 2px solid var(--ink);
-  padding: 0 6px;
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.queue-empty {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 2px dashed var(--ink);
-  font-size: 13px;
-  opacity: 0.75;
-}
-
-.back {
-  margin-top: 44px;
-}
-
-/* Footer */
-footer {
-  border-top: 3px solid var(--ink);
-  background: var(--bg);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 14px 18px;
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-}
-
-.foot-mid {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.foot-link {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  text-decoration: underline;
-  text-transform: inherit;
-}
-
-.foot-link:hover {
-  background: var(--ink);
-  color: var(--bg);
-}
-
-/* Phone */
-@media (max-width: 519px) {
-  #inv {
-    flex: 1 0 100%;
-    border-top: 2px solid var(--ink);
-  }
-
-  .sticker {
-    width: 72px;
-    height: 72px;
-  }
-
-  .hero h1 {
-    padding-right: 80px;
-  }
-
-  .win {
-    box-shadow: 5px 5px 0 var(--ink);
-  }
-
-  .card:nth-child(odd),
-  .card:nth-child(even) {
-    transform: none;
-  }
-
-  .mail {
-    overflow-wrap: anywhere;
-  }
-}
-
-/* Print */
-@media print {
-  .bar,
-  #wipe,
-  .mq,
-  .sticker,
-  .btn,
-  button,
-  .skip,
-  body::after {
-    display: none !important;
-  }
-
-  * {
-    box-shadow: none !important;
-    background-image: none !important;
-  }
-
-  body {
-    background: #fff !important;
-    color: #000 !important;
-  }
-
-  .win,
-  .bd,
-  .tt,
-  .tt span,
-  .tt i {
-    background: #fff !important;
-    color: #000 !important;
-  }
-
-  .win,
-  .tt,
-  .tt i,
-  .tag,
-  .note {
-    border-color: #000 !important;
-  }
-
-  a {
-    color: #000 !important;
-  }
-
-  .view[hidden] {
-    display: none !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
-  }
-}
+  html { background: #000; color-scheme: dark; }
+  body { margin: 0; background: #000; color: #f5f5f2; }
+  .preloader { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #000; }
+  html:not(.js) .preloader, html.rz-seen .preloader { display: none; }
+  .preloader__inner { width: min(100% - 48px, 420px); }
+  .preloader__mark { font-family: Georgia, serif; font-size: 72px; line-height: .9; color: #f5f5f2; }
+  .preloader__mark span { color: #c0c0c0; }
+  .preloader__name { margin: 12px 0 40px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+  .preloader__status { margin: 0 0 12px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+  .preloader__track { height: 1px; background: #292929; overflow: hidden; }
+  .preloader__track span { display: block; height: 100%; width: 0; background: #c0c0c0; transition: width .5s cubic-bezier(.22,1,.36,1); }
 </style>
 </head>
-<body>
+<body class="page-home" data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
 
-<a class="btn skip" href="#v-home">Skip to content</a>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-arrow" viewBox="0 0 8 8">
-    <path d="M0 3h5v2H0zM5 1h1v6H5zM6 2h1v4H6zM7 3h1v2H7z"></path>
-  </symbol>
-  <symbol id="i-star" viewBox="0 0 8 8">
-    <path d="M3 0h2v8H3zM0 3h8v2H0zM2 2h4v4H2z"></path>
-  </symbol>
-  <symbol id="i-face" viewBox="0 0 8 8">
-    <path d="M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v4H0zM7 2h1v4H7zM1 6h1v1H1zM6 6h1v1H6zM2 7h4v1H2zM2 2h1v2H2zM5 2h1v2H5zM2 5h1v1H2zM5 5h1v1H5zM3 6h2v1H3z"></path>
-  </symbol>
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 20 20"><path d="M17 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
 </svg>
 
-<div id="wipe" aria-hidden="true"></div>
-
-<nav class="bar" aria-label="Main">
-  <a href="#home" data-nav="home"><svg class="ic" aria-hidden="true"><use href="#i-face"></use></svg>Rohan</a>
-  <a href="#home" data-nav="home">Home</a>
-  <a href="#projects" data-nav="projects">Projects</a>
-  <span class="sp" aria-hidden="true"></span>
-  <button type="button" id="inv" title="Flip the colours">Invert</button>
-</nav>
-
-<main class="view" id="v-home" tabindex="-1">
-  <div class="wrap">
-    <section class="hero" aria-labelledby="home-title">
-      <div class="sticker" aria-hidden="true">
-        <svg class="ic" aria-hidden="true"><use href="#i-star"></use></svg>
-        Open for<br>work
-      </div>
-
-      <p class="hi">// hi, i’m Rohan. nice to meet you.</p>
-
-      <h1 id="home-title">
-        <span>I build</span><br>
-        <span>ideas</span><br>
-        <span>into</span><br>
-        <span><em>code.</em></span>
-      </h1>
-
-      <p id="type" aria-label="Software developer, builder of small tools"></p>
-    </section>
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <div class="preloader__mark">R<span>.</span>Z</div>
+    <p class="preloader__name">Rohan.Zes</p>
+    <p class="preloader__status" id="preloader-status">Initializing experience</p>
+    <div class="preloader__track"><span id="preloader-bar"></span></div>
   </div>
+</div>
 
-  <div class="mq" aria-hidden="true">
-    <div>Software ★ Small tools ★ Ideas into code ★ Bad ideas, notebooked ★ Software ★ Small tools ★ Ideas into code ★ Bad ideas, notebooked ★ Software ★ Small tools ★ Ideas into code ★ Bad ideas, notebooked ★ Software ★ Small tools ★ Ideas into code ★ Bad ideas, notebooked ★ </div>
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="wordmark" href="index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav__link" href="work.html">Work</a><a class="site-nav__link" href="about.html">About</a><a class="site-nav__link" href="expertise.html">Expertise</a><a class="site-nav__link" href="journey.html">Journey</a><a class="site-nav__link" href="contact.html">Contact</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <button class="search-trigger" type="button" data-open-palette aria-label="Search the site (Command K)">
+        <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+        <span class="search-trigger__label">Search</span>
+        <kbd class="kbd">⌘K</kbd>
+      </button>
+      <a class="btn btn--primary btn--small header-cta" href="contact.html">Let's talk <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      <button class="menu-trigger" type="button" data-open-menu aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
   </div>
+</header>
+<main id="main" tabindex="-1">
 
-  <div class="wrap">
-    <div class="g2">
-      <section class="win" aria-labelledby="about-title">
-        <div class="tt"><i aria-hidden="true"></i><span>about_me.txt</span></div>
-        <div class="bd">
-          <h2 id="about-title">Hello again</h2>
-          <p>Hey, I’m an aspiring software developer who enjoys turning ideas into reality through code. I’m passionate about exploring new technologies, building creative projects, and constantly improving my skills. I believe every line of code is an opportunity to learn, create, and grow.</p>
-          <p>Different mindset, creative approach, and a passion for building something meaningful.</p>
-          <a class="btn about-btn" href="#projects">See the work <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-        </div>
-      </section>
-
-      <section class="win" aria-labelledby="opinions-title">
-        <div class="tt"><i aria-hidden="true"></i><span>opinions.doc</span></div>
-        <div class="bd">
-          <h2 id="opinions-title">Opinions</h2>
-          <ul class="likes">
-            <li data-m="+">Simplicity wins. The best solutions aren’t always the most complicated ones.</li>
-            <li data-m="+">Never stop learning. Technology evolves, and so should we.</li>
-            <li data-m="+">Creativity has no limits. There is always another way to approach a problem.</li>
-            <li data-m="+">Mistakes are progress. Every bug teaches something new.</li>
-            <li data-m="+">Build, don’t just brainstorm. Ideas become valuable when you bring them to life.</li>
-          </ul>
-        </div>
-      </section>
+<section class="hero">
+  <div class="container">
+    <div class="hero__meta">
+      <p class="eyebrow">Portfolio 2026</p>
+      <p class="eyebrow">Rohan Kumar <span aria-hidden="true">·</span> India</p>
+      <p class="eyebrow hero__clock"><span data-clock>--:--</span> IST</p>
     </div>
 
-    <section class="win contact" aria-labelledby="contact-title">
-      <div class="tt"><i aria-hidden="true"></i><span>say_hi.mail</span></div>
-      <div class="bd">
-        <h2 id="contact-title">Write to me</h2>
-        <p>I reply faster than I probably should. Tell me what you’re making.</p>
-        <a class="mail" id="mail" href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com</a>
+    <h1 class="hero__title">
+      <span class="hero__line"><span>Building</span></span>
+      <span class="hero__line"><span><em>ideas</em> into</span></span>
+      <span class="hero__line"><span>experiences.</span></span>
+    </h1>
 
-        <div class="row contact-row">
-          <a class="btn" data-mail href="mailto:devrohanzes@gmail.com">Send it <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-          <button class="btn" type="button" id="copy">Copy email</button>
-        </div>
+    <div class="hero__foot">
+      <p class="hero__intro">I am Rohan, a developer and creative technologist in India. I build useful, thoughtful digital products, from the first sketch to the live URL.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#selected-work">Selected work <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+        <a class="btn btn--ghost" href="about.html">About me</a>
+      </div>
+      <div class="hero__status">
+        <p><span class="status-dot"></span>Open to work and collaborations</p>
+        <p class="hero__note">I read everything. I usually reply within a day or two.</p>
+      </div>
+    </div>
 
-        <div class="row socials">
-          <a class="btn" data-config="github" href="https://github.com/RohanKodesss" target="_blank" rel="noopener noreferrer">GitHub <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-          <a class="btn" data-config="linkedin" href="https://www.linkedin.com/in/rohan-kodess" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-          <a class="btn" data-config="instagram" href="https://www.instagram.com/rohanzes.core" target="_blank" rel="noopener noreferrer">Instagram <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-          <a class="btn" data-config="resume" href="resume.html" target="_blank" rel="noopener noreferrer">Resume <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <div class="hero__rail" aria-hidden="true">
+      <span>Scroll</span>
+      <i></i>
+    </div>
+  </div>
+</section>
+
+
+<div class="capability-strip" aria-label="Areas of work">
+  <div class="container capability-strip__inner">
+    <span class="capability-strip__item"><span>01</span>Interfaces</span><span class="capability-strip__item"><span>02</span>APIs</span><span class="capability-strip__item"><span>03</span>Data</span><span class="capability-strip__item"><span>04</span>Applied AI</span><span class="capability-strip__item"><span>05</span>Deployment</span>
+  </div>
+</div>
+
+<section class="section section--work" id="selected-work">
+  <div class="container">
+
+<div class="section-head section-head--left" data-reveal>
+  <div>
+    <p class="section-label">01 / Selected work</p>
+    <h2 class="section-title">Three builds,<br><em>start to finish.</em></h2>
+  </div>
+  <p class="section-intro">Each case study covers the problem, the build, the decisions and the limits. Real screenshots where they exist, honest diagrams where they do not.</p>
+</div>
+
+    <div class="features">
+
+<article class="feature" data-reveal>
+  <div class="feature__head">
+    <span class="feature__index">01</span>
+    <div class="feature__heading">
+      <p class="feature__meta">AI and data <span aria-hidden="true">·</span> 2026 <span aria-hidden="true">·</span> Hackathon build</p>
+      <h3 class="feature__title"><a href="work/ghost-data.html">Ghost Data</a></h3>
+    </div>
+    <a class="feature__arrow" href="work/ghost-data.html" aria-label="Read the Ghost Data case study"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+  </div>
+  <div class="feature__grid">
+    <div class="feature__copy">
+      <p class="feature__summary">A deletion-audit pipeline that checks whether personal data is actually gone, not just marked deleted.</p>
+      <p class="feature__detail">A 24-hour solo hackathon build that reconstructs identity, reads multi-modal evidence and returns an ordered remediation plan.</p>
+      <ul class="tag-list"><li>Python</li><li>SQLite</li><li>Rules engine</li><li>AI-assisted</li></ul>
+      <div class="project-links project-links--compact"><a class="text-link" href="work/ghost-data.html">Case study <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></div>
+    </div>
+    <div class="feature__visual">
+
+<div class="mini-artifact" aria-hidden="true">
+  <div class="mini-artifact__bar"><span>ghost-data / audit</span><span>9 stages</span></div>
+  <ol class="mini-pipeline">
+    <li><span>01</span><strong>Ingest</strong><em>requests, identities</em></li><li><span>02</span><strong>Resolve</strong><em>current + historical ids</em></li><li><span>03</span><strong>Parse</strong><em>SQL, JSON, logs, PDF</em></li><li><span>04</span><strong>Reconstruct</strong><em>state at audit_at</em></li><li><span>05</span><strong>Decide</strong><em>complete or incomplete</em></li><li><span>06</span><strong>Compile</strong><em>ordered remediation</em></li>
+  </ol>
+  <div class="mini-artifact__foot">
+    <span><strong>518</strong> cases</span>
+    <span><strong>1.4s</strong> run</span>
+    <span><strong>32/32</strong> sample status</span>
+  </div>
+</div>
+    </div>
+  </div>
+</article>
+<article class="feature" data-reveal>
+  <div class="feature__head">
+    <span class="feature__index">02</span>
+    <div class="feature__heading">
+      <p class="feature__meta">Health <span aria-hidden="true">·</span> 2026 <span aria-hidden="true">·</span> Team build</p>
+      <h3 class="feature__title"><a href="work/smartpill.html">SmartPill</a></h3>
+    </div>
+    <a class="feature__arrow" href="work/smartpill.html" aria-label="Read the SmartPill case study"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+  </div>
+  <div class="feature__grid">
+    <div class="feature__copy">
+      <p class="feature__summary">A full-stack health workspace for medications, schedules, adherence and records.</p>
+      <p class="feature__detail">A multi-view health workspace with authentication, medication CRUD, adherence, records and an offline fallback.</p>
+      <ul class="tag-list"><li>React 19</li><li>Express</li><li>MongoDB</li><li>JWT</li></ul>
+      <div class="project-links project-links--compact"><a class="text-link" href="work/smartpill.html">Case study <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></div>
+    </div>
+    <div class="feature__visual">
+      <figure class="feature__figure">
+      <img src="assets/img/projects/smartpill.jpg" alt="SmartPill dashboard showing today&#39;s medications, adherence and a health overview." width="1440" height="1000" loading="lazy" decoding="async">
+    </figure>
+    </div>
+  </div>
+</article>
+<article class="feature" data-reveal>
+  <div class="feature__head">
+    <span class="feature__index">03</span>
+    <div class="feature__heading">
+      <p class="feature__meta">Security <span aria-hidden="true">·</span> 2026 <span aria-hidden="true">·</span> Live</p>
+      <h3 class="feature__title"><a href="work/lurkr.html">Lurkr</a></h3>
+    </div>
+    <a class="feature__arrow" href="work/lurkr.html" aria-label="Read the Lurkr case study"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+  </div>
+  <div class="feature__grid">
+    <div class="feature__copy">
+      <p class="feature__summary">One scan for URL phishing, SSL, breach exposure and browser version.</p>
+      <p class="feature__detail">Four checks, one score and a privacy-first in-memory history. Built for people who would otherwise skip the check.</p>
+      <ul class="tag-list"><li>Python</li><li>Flask</li><li>JavaScript</li><li>Security</li></ul>
+      <div class="project-links project-links--compact"><a class="text-link" href="https://lurkr-bsr.vercel.app" target="_blank" rel="noopener noreferrer">Live <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a class="text-link" href="https://github.com/RohanKodesss/Lurkr" target="_blank" rel="noopener noreferrer">Source <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a class="text-link" href="work/lurkr.html">Case study <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></div>
+    </div>
+    <div class="feature__visual">
+      <figure class="feature__figure">
+      <img src="assets/img/projects/lurkr.jpg" alt="The Lurkr home page with a security scanner and four live signal panels." width="1440" height="1000" loading="lazy" decoding="async">
+    </figure>
+    </div>
+  </div>
+</article>
+    </div>
+
+    <div class="section-foot">
+      <a class="btn btn--ghost" href="work.html">All work <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      <p class="section-foot__note">6 projects documented, including the ones that are not live.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--about">
+  <div class="container split">
+    <div class="split__aside">
+      <p class="section-label">02 / About</p>
+      <p class="mono-note">India<br>November 2026</p>
+    </div>
+    <div class="split__main">
+      <h2 class="statement" data-reveal>I build the whole thing, from the first sketch to the <em>live URL</em>.</h2>
+      <div class="statement__body" data-reveal>
+        <p>I work across the interface, the API and the launch. Most of what I build starts as a fuzzy idea and ends as something someone can use.</p>
+        <p>Most of my work sits where a clear interface meets a small, dependable backend. I care about what happens when the network fails, when the list is empty, and when a claim needs evidence behind it.</p>
+      </div>
+
+      <div class="principle-list" data-reveal>
+
+          <div class="principle">
+            <span class="principle__index">01</span>
+            <div>
+              <h3>Evidence over claims</h3>
+              <p>A status label is not proof. Whether it is a deletion audit or a project card, the useful version shows the evidence next to the conclusion.</p>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="principle__index">02</span>
+            <div>
+              <h3>The interface is part of the architecture</h3>
+              <p>Loading, empty and error states are not decoration added at the end. They are where the product either keeps its promise or breaks it.</p>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="principle__index">03</span>
+            <div>
+              <h3>Small tools, finished</h3>
+              <p>A narrow tool that completes one flow is more valuable than a broad prototype with six half-finished screens.</p>
+            </div>
+          </div>
+          <div class="principle">
+            <span class="principle__index">04</span>
+            <div>
+              <h3>Say what is not built</h3>
+              <p>Early access is not live. A demo is not production. Being precise about the boundary is part of the craft.</p>
+            </div>
+          </div>
+      </div>
+
+      <a class="text-link" href="about.html">More about how I work <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--index">
+  <div class="container">
+
+<div class="section-head section-head--left" data-reveal>
+  <div>
+    <p class="section-label">03 / The index</p>
+    <h2 class="section-title">Everything,<br><em>at a glance.</em></h2>
+  </div>
+  <p class="section-intro">A flat list. No hidden tabs, no mystery. Every row leads to a case study.</p>
+</div>
+
+    <div class="index-table" role="table" aria-label="All projects">
+      <div class="index-table__head" role="row">
+        <span role="columnheader">No.</span>
+        <span role="columnheader">Project</span>
+        <span role="columnheader">Discipline</span>
+        <span role="columnheader">Year</span>
+        <span role="columnheader">Status</span>
+        <span role="columnheader"><span class="sr-only">Open</span></span>
+      </div>
+
+        <a class="index-row" href="work/ghost-data.html" role="row" data-reveal>
+          <span class="index-row__num" role="cell">01</span>
+          <span class="index-row__title" role="cell">Ghost Data</span>
+          <span class="index-row__cat" role="cell">AI and data</span>
+          <span class="index-row__year" role="cell">2026</span>
+          <span class="index-row__status" role="cell">Hackathon build</span>
+          <span class="index-row__arrow" role="cell" aria-hidden="true"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+        </a>
+        <a class="index-row" href="work/smartpill.html" role="row" data-reveal>
+          <span class="index-row__num" role="cell">02</span>
+          <span class="index-row__title" role="cell">SmartPill</span>
+          <span class="index-row__cat" role="cell">Health</span>
+          <span class="index-row__year" role="cell">2026</span>
+          <span class="index-row__status" role="cell">Team build</span>
+          <span class="index-row__arrow" role="cell" aria-hidden="true"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+        </a>
+        <a class="index-row" href="work/lurkr.html" role="row" data-reveal>
+          <span class="index-row__num" role="cell">03</span>
+          <span class="index-row__title" role="cell">Lurkr</span>
+          <span class="index-row__cat" role="cell">Security</span>
+          <span class="index-row__year" role="cell">2026</span>
+          <span class="index-row__status" role="cell">Live</span>
+          <span class="index-row__arrow" role="cell" aria-hidden="true"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+        </a>
+        <a class="index-row" href="work/repoquest.html" role="row" data-reveal>
+          <span class="index-row__num" role="cell">04</span>
+          <span class="index-row__title" role="cell">RepoQuest</span>
+          <span class="index-row__cat" role="cell">AI and data</span>
+          <span class="index-row__year" role="cell">2026</span>
+          <span class="index-row__status" role="cell">Live</span>
+          <span class="index-row__arrow" role="cell" aria-hidden="true"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+        </a>
+        <a class="index-row" href="work/inkloom.html" role="row" data-reveal>
+          <span class="index-row__num" role="cell">05</span>
+          <span class="index-row__title" role="cell">Inkloom</span>
+          <span class="index-row__cat" role="cell">AI and data</span>
+          <span class="index-row__year" role="cell">2026</span>
+          <span class="index-row__status" role="cell">Early access</span>
+          <span class="index-row__arrow" role="cell" aria-hidden="true"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+        </a>
+        <a class="index-row" href="work/billnest.html" role="row" data-reveal>
+          <span class="index-row__num" role="cell">06</span>
+          <span class="index-row__title" role="cell">BillNest</span>
+          <span class="index-row__cat" role="cell">Tools</span>
+          <span class="index-row__year" role="cell">2026</span>
+          <span class="index-row__status" role="cell">Source only</span>
+          <span class="index-row__arrow" role="cell" aria-hidden="true"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+        </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section--proof">
+  <div class="container">
+
+<div class="section-head section-head--left" data-reveal>
+  <div>
+    <p class="section-label">04 / Proof</p>
+    <h2 class="section-title">Numbers with<br><em>a source.</em></h2>
+  </div>
+  <p class="section-intro">No testimonials I cannot attribute, no client logos I cannot show. These are the measurements and the tools, with the limits stated.</p>
+</div>
+
+    <div class="proof-grid">
+      <div class="stat-list">
+
+          <div class="stat" data-reveal>
+            <span class="stat__value">518</span>
+            <p class="stat__label">deletion-audit cases processed in one Ghost Data run</p>
+            <span class="stat__index">01</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat__value">32/32</span>
+            <p class="stat__label">public sample cases classified correctly</p>
+            <span class="stat__index">02</span>
+          </div>
+          <div class="stat" data-reveal>
+            <span class="stat__value">6</span>
+            <p class="stat__label">builds with a written case study</p>
+            <span class="stat__index">03</span>
+          </div>
+      </div>
+
+      <div class="proof-terminal" data-reveal>
+        <p class="section-label">A live interface</p>
+        <h3 class="proof-terminal__title">Try the terminal.</h3>
+        <p class="proof-terminal__note">A small shell for the site. It runs entirely in your browser and says so.</p>
+
+<div class="terminal" data-terminal data-base="">
+  <div class="terminal__bar">
+    <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>rohan@portfolio: ~</span>
+    <span class="terminal__hint">type <b>help</b></span>
+  </div>
+  <div class="terminal__body" data-terminal-output aria-live="polite">
+    <p><span class="terminal__accent">Rohan.Zes shell</span> v1.0, November 2026</p>
+    <p>An honest interface to the rest of this site.</p>
+    <p class="terminal__muted">Type <b>help</b> for commands, or <b>work</b> to start.</p>
+  </div>
+  <form class="terminal__form" data-terminal-form autocomplete="off">
+    <label class="sr-only" for="terminal-input">Terminal command</label>
+    <span class="terminal__prompt" aria-hidden="true">rohan@portfolio ~ %</span>
+    <input id="terminal-input" name="command" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+  </form>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section section--contact">
+  <div class="container">
+    <div class="contact-band" data-reveal>
+      <div class="contact-band__top">
+        <p class="section-label">Contact</p>
+        <p class="contact-band__status"><span class="status-dot"></span>Open to work and collaborations</p>
+      </div>
+      <h2 class="contact-band__title">Have something<br>worth <em>building?</em></h2>
+      <div class="contact-band__bottom">
+        <p>Tell me what you are making, what is stuck, or what you want to build next. A short message is enough.</p>
+        <div class="contact-band__actions">
+          <a class="btn btn--primary" href="contact.html">Start a conversation <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+          <a class="text-link" href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <noscript>
-      <div class="win noscript-win">
-        <div class="tt"><i aria-hidden="true"></i><span>no_javascript.txt</span></div>
-        <div class="bd">
-          <p>This site uses a little JavaScript for the page changes. Your email is still devrohanzes@gmail.com.</p>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__invite">
+        <p class="section-label">Next</p>
+        <h2>Let's build<br>something.</h2>
+        <a class="btn btn--dark" href="contact.html">Start a conversation <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      </div>
+
+      <div class="site-footer__columns">
+        <div>
+          <p class="site-footer__heading">Pages</p>
+          <ul class="site-footer__list">
+            <li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="expertise.html">Expertise</a></li><li><a href="journey.html">Journey</a></li><li><a href="contact.html">Contact</a></li>
+            <li><a href="lab.html">Lab</a></li><li><a href="journal.html">Journal</a></li><li><a href="resources.html">Resources</a></li><li><a href="now.html">Now</a></li><li><a href="resume.html">Résumé</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__heading">Elsewhere</p>
+          <ul class="site-footer__list">
+            <li><a href="https://github.com/RohanKodesss" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="https://www.linkedin.com/in/rohan-kodess" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="https://www.instagram.com/rohanzes.core" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="mailto:devrohanzes@gmail.com">Email <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__heading">Now</p>
+          <p class="site-footer__note">Open to work and collaborations. Based in India.</p>
+          <p class="site-footer__note">I read everything. I usually reply within a day or two.</p>
+          <a class="site-footer__email" href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com</a>
         </div>
       </div>
-    </noscript>
+    </div>
+
+    <div class="site-footer__meta">
+      <span>© 2026 Rohan.Zes</span>
+      <span>Built by hand. No templates.</span>
+      <span>Press <kbd class="kbd">⌘K</kbd> to search</span>
+    </div>
+
+    <div class="site-footer__word" aria-hidden="true">Rohan<span>.</span>Zes</div>
   </div>
-</main>
-
-<main class="view" id="v-projects" tabindex="-1" hidden>
-  <div class="wrap projects">
-    <p class="hi" id="count">// folder: projects/ (4 items)</p>
-    <h1><em>The</em> work</h1>
-    <p class="intro">Four things I’m proud of. Each one comes with a note on what I’d do differently. Click it, I won’t be offended.</p>
-
-    <div id="grid"></div>
-
-    <a class="btn back" href="#home"><svg class="ic" aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"></use></svg> Back home</a>
-  </div>
-</main>
-
-<footer title="No tracking. Visit count lives in your browser only.">
-  <span id="copyright">©️ Rohan Kumar — made by hand, mostly</span>
-  <span class="foot-mid">
-    <span>Tip: press h, p or i.</span>
-    <button type="button" class="foot-link" id="totop">Back to top</button>
-  </span>
-  <span id="visits"></span>
 </footer>
 
+<div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+<button class="to-top" type="button" data-to-top aria-label="Back to top"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<dialog class="palette" id="palette" aria-labelledby="palette-title">
+  <div class="palette__panel">
+    <h2 class="sr-only" id="palette-title">Search Rohan.Zes</h2>
+    <div class="palette__search">
+      <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+      <input id="palette-input" type="search" placeholder="Search pages, projects, writing, resources" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="palette-results" aria-autocomplete="list" />
+      <kbd class="kbd">esc</kbd>
+    </div>
+    <div class="palette__results" id="palette-results" role="listbox" aria-label="Search results"></div>
+    <div class="palette__foot">
+      <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> navigate</span>
+      <span><kbd class="kbd">↵</kbd> open</span>
+      <span><kbd class="kbd">esc</kbd> close</span>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="menu-dialog" id="menu" aria-labelledby="menu-title">
+  <div class="menu-dialog__inner">
+    <div class="menu-dialog__top">
+      <a class="wordmark" href="index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
+      <button class="menu-dialog__close" type="button" data-close-menu aria-label="Close menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+    </div>
+    <h2 class="sr-only" id="menu-title">All pages</h2>
+    <nav class="menu-dialog__nav" aria-label="All pages">
+      <a href="work.html" style="--i:0"><span>Work</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="about.html" style="--i:1"><span>About</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="expertise.html" style="--i:2"><span>Expertise</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="journey.html" style="--i:3"><span>Journey</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="contact.html" style="--i:4"><span>Contact</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="lab.html" style="--i:5"><span>Lab</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="journal.html" style="--i:6"><span>Journal</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="resources.html" style="--i:7"><span>Resources</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="now.html" style="--i:8"><span>Now</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="resume.html" style="--i:9"><span>Résumé</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+    </nav>
+    <div class="menu-dialog__foot">
+      <a href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com</a>
+      <div>
+        <a href="https://github.com/RohanKodesss" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/rohan-kodess" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/rohanzes.core" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="quickview" id="quickview" aria-labelledby="quickview-title">
+  <div class="quickview__panel">
+    <button class="quickview__close" type="button" data-close-quickview aria-label="Close quick view"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+    <div id="quickview-body"></div>
+  </div>
+</dialog>
+<script src="assets/js/site-data.js" defer></script>
+<script src="assets/js/site.js" defer></script>
 <script>
-/* ==========================================================================
-   CONFIG: edit these values only
-   ========================================================================== */
-const CONFIG = {
-  name: 'Rohan Kumar',
-  email: 'devrohanzes@gmail.com',
-  github: 'https://github.com/RohanKodesss',
-  linkedin: 'https://www.linkedin.com/in/rohan-kodess',
-  instagram: 'https://www.instagram.com/rohanzes.core',
-  resume: 'resume.html'
-};
-
-(function () {
-  'use strict';
-
-  /* Theme ---------------------------------------------------------------- */
-  var inv = document.getElementById('inv');
-  var themeMetas = document.querySelectorAll('meta[name="theme-color"]');
-
-  function currentTheme() {
-    var set = document.documentElement.dataset.theme;
-    if (set === 'dark' || set === 'light') return set;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+setTimeout(function () {
+  var d = document.documentElement;
+  if (!d.classList.contains('rz-ready')) {
+    d.classList.add('rz-ready', 'rz-seen');
+    document.body.classList.add('is-ready');
+    var p = document.getElementById('preloader');
+    if (p) p.remove();
   }
-
-  function syncThemeColor() {
-    var bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
-    themeMetas.forEach(function (meta) {
-      meta.setAttribute('content', bg);
-    });
-  }
-
-  inv.addEventListener('click', function () {
-    var next = currentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try {
-      localStorage.setItem('sp_t', next);
-    } catch (e) {}
-    syncThemeColor();
-  });
-
-  if (document.documentElement.dataset.theme) syncThemeColor();
-
-  /* Pause loops when the tab is hidden ----------------------------------- */
-  document.addEventListener('visibilitychange', function () {
-    document.documentElement.classList.toggle('is-paused', document.hidden);
-  });
-
-  /* Apply CONFIG --------------------------------------------------------- */
-  var mail = document.getElementById('mail');
-  mail.href = 'mailto:' + CONFIG.email;
-  mail.textContent = CONFIG.email;
-
-  document.querySelectorAll('[data-mail]').forEach(function (el) {
-    el.href = 'mailto:' + CONFIG.email;
-  });
-
-  document.querySelectorAll('[data-config]').forEach(function (el) {
-    var key = el.getAttribute('data-config');
-    if (CONFIG[key]) el.href = CONFIG[key];
-  });
-
-  document.getElementById('copyright').textContent =
-    '©️ ' + CONFIG.name + ' — made by hand, mostly';
-
-  /* Visit counter -------------------------------------------------------- */
-  var visits = document.getElementById('visits');
-  var count = 1;
-  try {
-    var raw = localStorage.getItem('sp_v');
-    var parsed = raw ? parseInt(raw, 10) : 0;
-    if (!isFinite(parsed) || parsed < 0) parsed = 0;
-    count = parsed + 1;
-    localStorage.setItem('sp_v', String(count));
-  } catch (e) {
-    count = 1;
-  }
-  visits.textContent = count > 1
-    ? 'You’ve dropped by ' + count + ' times. Hi again.'
-    : 'First visit. Welcome.';
-
-  /* Back to top ---------------------------------------------------------- */
-  document.getElementById('totop').addEventListener('click', function () {
-    window.scrollTo(0, 0);
-  });
-
-  /* Copy email ----------------------------------------------------------- */
-  var copy = document.getElementById('copy');
-  var copyTimer = null;
-
-  function selectEmail() {
-    var range = document.createRange();
-    range.selectNodeContents(mail);
-    var selection = window.getSelection();
-    selection.removeAllRanges();
-    selection.addRange(range);
-  }
-
-  function resetCopy() {
-    copy.textContent = 'Copy email';
-  }
-
-  function copied() {
-    copy.textContent = 'Copied!';
-    if (copyTimer) clearTimeout(copyTimer);
-    copyTimer = setTimeout(resetCopy, 1500);
-  }
-
-  copy.addEventListener('click', function () {
-    if (!navigator.clipboard || !navigator.clipboard.writeText) {
-      selectEmail();
-      return;
-    }
-
-    try {
-      navigator.clipboard.writeText(CONFIG.email).then(copied).catch(selectEmail);
-    } catch (e) {
-      selectEmail();
-    }
-  });
-
-  /* Projects ------------------------------------------------------------- */
-  var PROJECTS = [
-    {
-      title: 'Lurkr',
-      year: '2026',
-      blurb: 'A security scanner that answers four checks in one scan. Results come from an in-memory cache, so the target’s data never gets written to disk.',
-      tags: ['Python', 'Flask', 'JavaScript', 'In-memory cache'],
-      note: 'The result screen tells you what it found better than why it matters. Next pass: put the evidence next to each check instead of one summary line.',
-      url: 'https://lurkr-bsr.vercel.app',
-      repo: 'https://github.com/RohanKodesss/Lurkr'
-    },
-    {
-      title: 'RepoQuest',
-      year: '2026',
-      blurb: 'Paste a public GitHub repository and walk through it as a dungeon. The parser reads the real files; the model only narrates what is already there.',
-      tags: ['Python', 'Flask', 'Gemini', 'JavaScript'],
-      note: 'The dungeon is more fun to build than to finish. If I started again I’d keep the map smaller and make the first room load instantly.',
-      url: 'https://repoquestt.vercel.app',
-      repo: 'https://github.com/RohanKodesss/Repoquest'
-    },
-    {
-      title: 'BillNest',
-      year: '2026',
-      blurb: 'A small bill management system in Python. Log what is due, see what is left, and stop keeping the same three numbers in four different places.',
-      tags: ['Python', 'Data'],
-      note: 'Everything lives in a local file. Fine for one person, useless for a household. The next version gets a real database.',
-      url: '',
-      repo: 'https://github.com/RohanKodesss/BillNest-'
-    },
-    {
-      title: 'Smart Pill',
-      year: '2026',
-      blurb: 'A health management system I joined as a contributor. I worked on the interface with the rest of the team, and the build is public.',
-      tags: ['Contributor', 'JavaScript'],
-      note: 'Reading someone else’s codebase first was the whole lesson. My first pull request changed things that were already handled somewhere else.',
-      url: 'https://smartpill-three.vercel.app',
-      repo: 'https://github.com/RohanKodesss/smartpill'
-    }
-  ];
-
-  document.getElementById('count').textContent =
-    '// folder: projects/ (' + PROJECTS.length + ' items)';
-
-  /* The queue for what comes next. Add one line per idea:
-     { name: 'Working title', status: 'sketching' }
-     Leave the array empty and the card explains itself. */
-  var UPCOMING = [];
-
-  var grid = document.getElementById('grid');
-
-  function projectLink(kind, label, href) {
-    if (!href) return '';
-
-    var dead = href === '#';
-
-    return '<a class="btn ' + kind + '" href="' + href + '" target="_blank" rel="noopener noreferrer"' +
-      (dead ? ' aria-disabled="true" tabindex="-1"' : '') + '>' +
-      label + ' <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a>';
-  }
-
-  grid.innerHTML = PROJECTS.map(function (p, i) {
-    var num = String(i + 1).padStart(2, '0');
-    var slug = p.title.toLowerCase().replace(/ /g, '-');
-    var noteId = 'note-' + num;
-
-    return '<article class="win card">' +
-      '<div class="tt"><i aria-hidden="true"></i><span>' + num + '_' + slug + '.app</span></div>' +
-      '<div class="bd">' +
-        '<p class="year">' + p.year + '</p>' +
-        '<h3>' + p.title + '</h3>' +
-        '<p>' + p.blurb + '</p>' +
-        '<div class="tags">' + p.tags.map(function (t) {
-          return '<span class="tag">' + t + '</span>';
-        }).join('') + '</div>' +
-        '<div class="row">' +
-          '<button class="btn redo" type="button" aria-expanded="false" aria-controls="' + noteId + '">What I’d redo <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></button>' +
-          projectLink('visit', 'Visit', p.url) +
-          projectLink('repo', 'Code', p.repo) +
-        '</div>' +
-        '<div class="note" id="' + noteId + '">' + p.note + '</div>' +
-      '</div>' +
-    '</article>';
-  }).join('') +
-  '<article class="win card upcoming">' +
-    '<div class="tt"><i aria-hidden="true"></i><span>' +
-      String(PROJECTS.length + 1).padStart(2, '0') + '_still-to-go.txt' +
-    '</span></div>' +
-    '<div class="bd">' +
-      '<p class="year">ongoing</p>' +
-      '<h3>Still to go</h3>' +
-      '<p>The queue for what I build next. Nothing moves up here until it works.</p>' +
-      (UPCOMING.length
-        ? '<ul class="queue">' + UPCOMING.map(function (u) {
-            return '<li data-m="→">' + u.name +
-              (u.status ? ' <span class="queue-status">' + u.status + '</span>' : '') + '</li>';
-          }).join('') + '</ul>'
-        : '<p class="queue-empty">Queue’s clear right now. When something is next, it lands here.</p>') +
-    '</div>' +
-  '</article>';
-
-  grid.addEventListener('click', function (e) {
-    var btn = e.target.closest('.redo');
-    if (!btn) return;
-    var card = btn.closest('.card');
-    var open = card.classList.toggle('open');
-    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-
-  /* Typewriter ----------------------------------------------------------- */
-  var phrases = [
-    'software developer.',
-    'someone who turns ideas into code.',
-    'still learning in public.',
-    'someone who will answer your email.'
-  ];
-  var typeEl = document.getElementById('type');
-  var pi = 0;
-  var ci = 0;
-  var deleting = false;
-
-  function tick() {
-    var phrase = phrases[pi];
-
-    if (!deleting) {
-      ci += 1;
-      typeEl.textContent = phrase.slice(0, ci);
-      if (ci === phrase.length) {
-        deleting = true;
-        setTimeout(tick, 1400);
-      } else {
-        setTimeout(tick, 75);
-      }
-    } else {
-      ci -= 1;
-      typeEl.textContent = phrase.slice(0, ci);
-      if (ci === 0) {
-        deleting = false;
-        pi = (pi + 1) % phrases.length;
-        setTimeout(tick, 350);
-      } else {
-        setTimeout(tick, 35);
-      }
-    }
-  }
-
-  setTimeout(tick, 300);
-
-  /* Routing -------------------------------------------------------------- */
-  var wipe = document.getElementById('wipe');
-  var vHome = document.getElementById('v-home');
-  var vProjects = document.getElementById('v-projects');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var current = null;
-
-  function swap(name, moveFocus) {
-    var activeMain;
-
-    current = name;
-    vHome.hidden = name !== 'home';
-    vProjects.hidden = name !== 'projects';
-    activeMain = name === 'home' ? vHome : vProjects;
-
-    document.querySelectorAll('[data-nav]').forEach(function (el) {
-      var on = el.dataset.nav === name;
-      el.classList.toggle('on', on);
-      if (on) {
-        el.setAttribute('aria-current', 'page');
-      } else {
-        el.removeAttribute('aria-current');
-      }
-    });
-
-    document.title = name === 'home'
-      ? CONFIG.name + ' — Front-end, mostly'
-      : 'Projects — ' + CONFIG.name;
-
-    window.scrollTo(0, 0);
-
-    if (moveFocus) activeMain.focus({ preventScroll: true });
-  }
-
-  function route() {
-    var hash = location.hash.slice(1);
-    var next = hash === 'projects' ? 'projects' : 'home';
-
-    if (next === current) return;
-
-    var firstLoad = current === null;
-
-    if (firstLoad) {
-      swap(next, false);
-      return;
-    }
-
-    if (reduce) {
-      swap(next, true);
-      return;
-    }
-
-    wipe.classList.remove('go');
-    void wipe.offsetWidth;
-    wipe.classList.add('go');
-    setTimeout(function () {
-      swap(next, true);
-    }, 320);
-  }
-
-  window.addEventListener('hashchange', route);
-  route();
-
-  /* Same-link clicks: scroll to top only ---------------------------------- */
-  document.querySelectorAll('.bar a[data-nav]').forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      if (link.dataset.nav === current) {
-        e.preventDefault();
-        window.scrollTo(0, 0);
-      }
-    });
-  });
-
-  /* Skip link ------------------------------------------------------------- */
-  document.querySelector('.skip').addEventListener('click', function (e) {
-    e.preventDefault();
-    (current === 'projects' ? vProjects : vHome).focus();
-  });
-
-  /* Keyboard shortcuts ---------------------------------------------------- */
-  document.addEventListener('keydown', function (e) {
-    if (e.ctrlKey || e.altKey || e.metaKey) return;
-
-    var tag = e.target.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-
-    var key = e.key.toLowerCase();
-
-    if (key === 'h') {
-      location.hash = 'home';
-      if (current === 'home') window.scrollTo(0, 0);
-    } else if (key === 'p') {
-      location.hash = 'projects';
-      if (current === 'projects') window.scrollTo(0, 0);
-    } else if (key === 'i') {
-      inv.click();
-    }
-  });
-})();
+}, 4500);
 </script>
 </body>
 </html>

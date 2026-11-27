@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /classic/
+Disallow: /docs/
+
+Sitemap: https://rohan-portfolio.vercel.app/sitemap.xml

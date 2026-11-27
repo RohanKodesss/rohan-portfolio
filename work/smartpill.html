@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SmartPill case study | Rohan.Zes</title>
+<meta name="description" content="A full-stack health workspace for medications, schedules, adherence and records.">
+<meta name="author" content="Rohan Kumar">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://rohan-portfolio.vercel.app/work/smartpill.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rohan.Zes">
+<meta property="og:title" content="SmartPill case study | Rohan.Zes">
+<meta property="og:description" content="A full-stack health workspace for medications, schedules, adherence and records.">
+<meta property="og:url" content="https://rohan-portfolio.vercel.app/work/smartpill.html">
+<meta property="og:image" content="https://rohan-portfolio.vercel.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SmartPill case study | Rohan.Zes">
+<meta name="twitter:description" content="A full-stack health workspace for medications, schedules, adherence and records.">
+<meta name="twitter:image" content="https://rohan-portfolio.vercel.app/assets/img/og.jpg">
+
+<link rel="preload" href="../assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"SmartPill","description":"A full-stack health workspace for medications, schedules, adherence and records.","dateCreated":"2026","creator":{"@type":"Person","name":"Rohan Kumar","alternateName":"Rohan.Zes"},"url":"https://rohan-portfolio.vercel.app/work/smartpill.html","keywords":"React 19, Vite 8, Express, MongoDB, Mongoose, JWT, bcrypt, Vercel"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rohan-portfolio.vercel.app/"},{"@type":"ListItem","position":2,"name":"Work","item":"https://rohan-portfolio.vercel.app/work.html"},{"@type":"ListItem","position":3,"name":"SmartPill","item":"https://rohan-portfolio.vercel.app/work/smartpill.html"}]}]}</script>
+<script>
+(function () {
+  var d = document.documentElement;
+  d.classList.add('js');
+  try {
+    if (sessionStorage.getItem('rz_seen') === '1') d.classList.add('rz-seen');
+  } catch (e) {}
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rz-reduced');
+  } catch (e) {}
+})();
+</script>
+<style>
+  html { background: #000; color-scheme: dark; }
+  body { margin: 0; background: #000; color: #f5f5f2; }
+  .preloader { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #000; }
+  html:not(.js) .preloader, html.rz-seen .preloader { display: none; }
+  .preloader__inner { width: min(100% - 48px, 420px); }
+  .preloader__mark { font-family: Georgia, serif; font-size: 72px; line-height: .9; color: #f5f5f2; }
+  .preloader__mark span { color: #c0c0c0; }
+  .preloader__name { margin: 12px 0 40px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+  .preloader__status { margin: 0 0 12px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+  .preloader__track { height: 1px; background: #292929; overflow: hidden; }
+  .preloader__track span { display: block; height: 100%; width: 0; background: #c0c0c0; transition: width .5s cubic-bezier(.22,1,.36,1); }
+</style>
+</head>
+<body class="page-case" data-page="work">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 20 20"><path d="M17 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
+</svg>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <div class="preloader__mark">R<span>.</span>Z</div>
+    <p class="preloader__name">Rohan.Zes</p>
+    <p class="preloader__status" id="preloader-status">Initializing experience</p>
+    <div class="preloader__track"><span id="preloader-bar"></span></div>
+  </div>
+</div>
+
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="wordmark" href="../index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav__link is-active" href="../work.html" aria-current="page">Work</a><a class="site-nav__link" href="../about.html">About</a><a class="site-nav__link" href="../expertise.html">Expertise</a><a class="site-nav__link" href="../journey.html">Journey</a><a class="site-nav__link" href="../contact.html">Contact</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <button class="search-trigger" type="button" data-open-palette aria-label="Search the site (Command K)">
+        <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+        <span class="search-trigger__label">Search</span>
+        <kbd class="kbd">⌘K</kbd>
+      </button>
+      <a class="btn btn--primary btn--small header-cta" href="../contact.html">Let's talk <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      <button class="menu-trigger" type="button" data-open-menu aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<article class="case">
+  <div class="container">
+    <nav class="breadcrumb case__crumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="../work.html">Work</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">SmartPill</span>
+    </nav>
+
+    <header class="case__hero">
+      <p class="section-label">Health <span aria-hidden="true">·</span> 2026 <span aria-hidden="true">·</span> Team build</p>
+      <h1>SmartPill</h1>
+      <div class="case__hero-grid">
+        <p class="case__summary">A full-stack health workspace for medications, schedules, adherence and records.</p>
+        <div class="case__links"></div>
+      </div>
+    </header>
+
+    <dl class="case__meta">
+
+        <div><dt>Role</dt><dd>Contributor, interface</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Status</dt><dd>Team build</dd></div>
+        <div><dt>Stack</dt><dd>React 19, Vite 8, Express, MongoDB, Mongoose, JWT, bcrypt, Vercel</dd></div>
+    </dl>
+
+    <div class="case__visual">
+      <figure class="project-visual ">
+      <div class="project-visual__frame">
+        <img src="../assets/img/projects/smartpill.jpg" alt="SmartPill dashboard showing today&#39;s medications, adherence and a health overview." width="1440" height="1000" loading="eager" fetchpriority="high" decoding="async">
+      </div>
+      <figcaption>The SmartPill dashboard, captured from the local build with demo data.</figcaption>
+    </figure>
+    </div>
+
+    <div class="case__layout">
+      <aside class="case__rail" aria-label="On this page">
+        <p class="section-label">On this page</p>
+        <nav>
+          <a href="#problem" data-case-link="problem">The problem</a><a href="#objectives" data-case-link="objectives">What it had to do</a><a href="#contribution" data-case-link="contribution">My part</a><a href="#architecture" data-case-link="architecture">How it is put together</a><a href="#build" data-case-link="build">The parts that mattered</a><a href="#challenges" data-case-link="challenges">What was hard</a><a href="#decisions" data-case-link="decisions">What I chose instead</a><a href="#outcomes" data-case-link="outcomes">What it does now</a><a href="#lessons" data-case-link="lessons">What I would carry forward</a><a href="#limits" data-case-link="limits">What this is not</a>
+        </nav>
+        <div class="case__rail-foot">
+          <span>Written November 2026</span>
+          <button class="copy-btn copy-btn--small" type="button" data-copy-link><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="6" y="6" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 12V4h8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> <span>Copy link</span></button>
+        </div>
+      </aside>
+
+      <div class="case__body">
+
+        <section class="case-section" id="problem">
+          <p class="section-label">01 / Problem</p>
+          <h2>The problem</h2>
+          <p class="case-lead">Medication routines and health records are scattered across alarms, notes, paper and messaging apps. A patient needs one place to see today&#39;s doses, record what happened and keep the paperwork close.</p>
+        </section>
+        <section class="case-section" id="objectives">
+          <p class="section-label">02 / Objectives</p>
+          <h2>What it had to do</h2>
+          <ul class="number-list"><li><span>01</span><p>Make today&#39;s medication list obvious.</p></li><li><span>02</span><p>Record taken, skipped and upcoming doses.</p></li><li><span>03</span><p>Show adherence without judgement.</p></li><li><span>04</span><p>Keep health records and history in the same workspace.</p></li><li><span>05</span><p>Stay usable when the API is unavailable.</p></li></ul>
+        </section>
+        <section class="case-section" id="contribution">
+          <p class="section-label">03 / Contribution</p>
+          <h2>My part</h2>
+          <div class="callout"><p>Contributor on the interface with the team. I worked within the shared React codebase and the existing API contract. The architecture below describes the build I worked in, not solo work.</p></div>
+        </section>
+        <section class="case-section" id="architecture">
+          <p class="section-label">04 / Architecture</p>
+          <h2>How it is put together</h2>
+          <ol class="architecture-list"><li><span>01</span><p>React 19 and Vite frontend, with a component for each workspace view.</p></li><li><span>02</span><p>Express API exported as a Vercel serverless function.</p></li><li><span>03</span><p>MongoDB with Mongoose models for users and medications.</p></li><li><span>04</span><p>JWT authentication in an HttpOnly cookie, with a bearer-token fallback.</p></li><li><span>05</span><p>localStorage cache for medications and a cached session when the API is unreachable.</p></li><li><span>06</span><p>Client-side reminder timer and browser notification permission flow.</p></li></ol>
+        </section>
+        <section class="case-section" id="build">
+          <p class="section-label">05 / Build notes</p>
+          <h2>The parts that mattered</h2>
+          <div class="build-grid">
+        <article class="build-card">
+          <h3>Auth before workspace</h3>
+          <p>The app checks /api/auth/me on load, then falls back to a cached user if the backend cannot be reached. The workspace stays protected, but a demo session can survive a cold API.</p>
+        </article>
+        <article class="build-card">
+          <h3>API first, local second</h3>
+          <p>Medication reads try the API, then the user-scoped localStorage key, then a small seed set. Writes update state and the local cache, so the dashboard does not go blank when the network does.</p>
+        </article>
+        <article class="build-card">
+          <h3>One workspace, many views</h3>
+          <p>Dashboard, medications, history, schedule, adherence, health records, notifications and settings share a sidebar and a top bar. Each view owns its data shape and its empty state.</p>
+        </article>
+        <article class="build-card">
+          <h3>Visible adherence</h3>
+          <p>The dashboard turns the medication list into a daily percentage and a next-dose card, with taken and upcoming states on each row.</p>
+        </article></div>
+        </section>
+        <section class="case-section" id="challenges">
+          <p class="section-label">06 / Challenges</p>
+          <h2>What was hard</h2>
+          <div class="build-grid build-grid--two">
+        <article class="build-card">
+          <h3>Auth and offline in one app</h3>
+          <p>A protected workspace and an offline fallback pull in opposite directions. The compromise is a cached session and user-scoped local data, bounded to one browser.</p>
+        </article>
+        <article class="build-card">
+          <h3>Health data is sensitive</h3>
+          <p>The build uses JWT cookies and bcrypt hashing, but the local cache still contains medication data. That trade-off belongs in the product copy, not only in the code.</p>
+        </article>
+        <article class="build-card">
+          <h3>Notifications need an open tab</h3>
+          <p>Browser notifications are reliable only while the page or installed app is running. The interface should say that instead of implying a closed-tab alarm.</p>
+        </article></div>
+        </section>
+        <section class="case-section" id="decisions">
+          <p class="section-label">07 / Decisions</p>
+          <h2>What I chose instead</h2>
+          <div class="build-grid build-grid--two">
+        <article class="build-card build-card--accent">
+          <h3>Scoped cache keys</h3>
+          <p>Medication cache keys include the user id, so two accounts on one browser do not read each other&#39;s list.</p>
+        </article>
+        <article class="build-card build-card--accent">
+          <h3>Graceful degradation</h3>
+          <p>Every API call has a local path. The app shows the last known state rather than an error screen.</p>
+        </article>
+        <article class="build-card build-card--accent">
+          <h3>Honest status</h3>
+          <p>Taken, upcoming and completed are explicit row states. The dashboard does not invent a streak or a clinical claim.</p>
+        </article></div>
+        </section>
+        <section class="case-section" id="outcomes">
+          <p class="section-label">08 / Outcomes</p>
+          <h2>What it does now</h2>
+          <ul class="plain-list plain-list--large"><li>A working multi-view health workspace with auth, medication CRUD, schedule, adherence and records.</li><li>A dashboard that stays readable on a laptop and a phone.</li><li>A clear list of what a production version still needs: encrypted local storage, a retention policy and a real notification service.</li></ul>
+        </section>
+        <section class="case-section" id="lessons">
+          <p class="section-label">09 / Lessons</p>
+          <h2>What I would carry forward</h2>
+          <ul class="quote-list"><li>In health products, the empty state and the error state are part of the product.</li><li>Offline support is a data-model decision, not a checkbox.</li><li>Contributing to a shared codebase means reading first and changing less.</li></ul>
+        </section>
+        <section class="case-section" id="limits">
+          <p class="section-label">10 / Limits</p>
+          <h2>What this is not</h2>
+          <div class="limits"><ul class="plain-list"><li>The public deployment is no longer online.</li><li>The repository is not public.</li><li>I was a contributor on the interface, not the owner of the backend architecture.</li></ul></div>
+        </section>
+
+        <div class="case__end">
+          <p class="section-label">End of case study</p>
+          <p>A full-stack health workspace for medications, schedules, adherence and records.</p>
+          <div class="case__end-actions">
+            <a class="btn btn--primary" href="../contact.html">Talk about this work <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+            <a class="btn btn--ghost" href="../work.html">All work</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<section class="section section--related">
+    <div class="container">
+
+<div class="section-head section-head--left" data-reveal>
+  <div>
+    <p class="section-label">Keep reading</p>
+    <h2 class="section-title">More work</h2>
+  </div>
+
+</div>
+      <div class="related-grid">
+        <a class="related-card" href="../work/ghost-data.html">
+              <span class="related-card__meta">AI and data · 2026</span>
+              <span class="related-card__title">Ghost Data</span>
+              <span class="related-card__summary">A deletion-audit pipeline that checks whether personal data is actually gone, not just marked deleted.</span>
+              <span class="related-card__arrow"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+            </a><a class="related-card" href="../work/lurkr.html">
+              <span class="related-card__meta">Security · 2026</span>
+              <span class="related-card__title">Lurkr</span>
+              <span class="related-card__summary">One scan for URL phishing, SSL, breach exposure and browser version.</span>
+              <span class="related-card__arrow"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+            </a><a class="related-card" href="../work/repoquest.html">
+              <span class="related-card__meta">AI and data · 2026</span>
+              <span class="related-card__title">RepoQuest</span>
+              <span class="related-card__summary">A public GitHub repository, explored as a short text adventure.</span>
+              <span class="related-card__arrow"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+            </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__invite">
+        <p class="section-label">Next</p>
+        <h2>Let's build<br>something.</h2>
+        <a class="btn btn--dark" href="../contact.html">Start a conversation <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      </div>
+
+      <div class="site-footer__columns">
+        <div>
+          <p class="site-footer__heading">Pages</p>
+          <ul class="site-footer__list">
+            <li><a href="../work.html">Work</a></li><li><a href="../about.html">About</a></li><li><a href="../expertise.html">Expertise</a></li><li><a href="../journey.html">Journey</a></li><li><a href="../contact.html">Contact</a></li>
+            <li><a href="../lab.html">Lab</a></li><li><a href="../journal.html">Journal</a></li><li><a href="../resources.html">Resources</a></li><li><a href="../now.html">Now</a></li><li><a href="../resume.html">Résumé</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__heading">Elsewhere</p>
+          <ul class="site-footer__list">
+            <li><a href="https://github.com/RohanKodesss" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="https://www.linkedin.com/in/rohan-kodess" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="https://www.instagram.com/rohanzes.core" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="mailto:devrohanzes@gmail.com">Email <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__heading">Now</p>
+          <p class="site-footer__note">Open to work and collaborations. Based in India.</p>
+          <p class="site-footer__note">I read everything. I usually reply within a day or two.</p>
+          <a class="site-footer__email" href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__meta">
+      <span>© 2026 Rohan.Zes</span>
+      <span>Built by hand. No templates.</span>
+      <span>Press <kbd class="kbd">⌘K</kbd> to search</span>
+    </div>
+
+    <div class="site-footer__word" aria-hidden="true">Rohan<span>.</span>Zes</div>
+  </div>
+</footer>
+
+<div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+<button class="to-top" type="button" data-to-top aria-label="Back to top"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<dialog class="palette" id="palette" aria-labelledby="palette-title">
+  <div class="palette__panel">
+    <h2 class="sr-only" id="palette-title">Search Rohan.Zes</h2>
+    <div class="palette__search">
+      <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+      <input id="palette-input" type="search" placeholder="Search pages, projects, writing, resources" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="palette-results" aria-autocomplete="list" />
+      <kbd class="kbd">esc</kbd>
+    </div>
+    <div class="palette__results" id="palette-results" role="listbox" aria-label="Search results"></div>
+    <div class="palette__foot">
+      <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> navigate</span>
+      <span><kbd class="kbd">↵</kbd> open</span>
+      <span><kbd class="kbd">esc</kbd> close</span>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="menu-dialog" id="menu" aria-labelledby="menu-title">
+  <div class="menu-dialog__inner">
+    <div class="menu-dialog__top">
+      <a class="wordmark" href="../index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
+      <button class="menu-dialog__close" type="button" data-close-menu aria-label="Close menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+    </div>
+    <h2 class="sr-only" id="menu-title">All pages</h2>
+    <nav class="menu-dialog__nav" aria-label="All pages">
+      <a href="../work.html" style="--i:0"><span>Work</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../about.html" style="--i:1"><span>About</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../expertise.html" style="--i:2"><span>Expertise</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../journey.html" style="--i:3"><span>Journey</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../contact.html" style="--i:4"><span>Contact</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../lab.html" style="--i:5"><span>Lab</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../journal.html" style="--i:6"><span>Journal</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../resources.html" style="--i:7"><span>Resources</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../now.html" style="--i:8"><span>Now</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../resume.html" style="--i:9"><span>Résumé</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+    </nav>
+    <div class="menu-dialog__foot">
+      <a href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com</a>
+      <div>
+        <a href="https://github.com/RohanKodesss" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/rohan-kodess" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/rohanzes.core" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="quickview" id="quickview" aria-labelledby="quickview-title">
+  <div class="quickview__panel">
+    <button class="quickview__close" type="button" data-close-quickview aria-label="Close quick view"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+    <div id="quickview-body"></div>
+  </div>
+</dialog>
+<script src="../assets/js/site-data.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+<script>
+setTimeout(function () {
+  var d = document.documentElement;
+  if (!d.classList.contains('rz-ready')) {
+    d.classList.add('rz-ready', 'rz-seen');
+    document.body.classList.add('is-ready');
+    var p = document.getElementById('preloader');
+    if (p) p.remove();
+  }
+}, 4500);
+</script>
+</body>
+</html>

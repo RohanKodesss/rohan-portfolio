@@ -27,6 +27,25 @@ const go = async (path) => {
   await page.waitForTimeout(1500);
 };
 
+// Home preloader has a real completion event and a deliberate minimum display.
+let firstLoadStarted = Date.now();
+await page.goto(`${origin}/`, { waitUntil: 'networkidle' });
+check('home preloader appears on every visit', await page.locator('#preloader').isVisible());
+check('loader progress uses Hyper Red', await page.locator('#preloader-bar').evaluate((bar) => getComputedStyle(bar).backgroundColor === 'rgb(255, 59, 48)'));
+await page.waitForFunction(() => document.documentElement.classList.contains('rz-ready'), { timeout: 6000 });
+check('home preloader respects two-second minimum', Date.now() - firstLoadStarted >= 1950);
+let refreshStarted = Date.now();
+await page.reload({ waitUntil: 'networkidle' });
+check('home preloader returns on refresh', await page.locator('#preloader').isVisible());
+await page.waitForFunction(() => document.documentElement.classList.contains('rz-ready'), { timeout: 6000 });
+check('refreshed home releases loader', Date.now() - refreshStarted >= 1950);
+await page.goto(`${origin}/about.html`, { waitUntil: 'networkidle' });
+let transitionStarted = Date.now();
+await page.click('.site-nav a[href*="projects/"]');
+check('Projects navigation shows branded transition', await page.locator('#preloader').isVisible());
+await page.waitForURL('**/projects/', { timeout: 6000 });
+check('Projects transition has two-second presentation', Date.now() - transitionStarted >= 1950);
+
 // Home and keyboard palette.
 await go('');
 check('home title', (await page.title()).includes('Rohan.Zes'));
@@ -42,6 +61,11 @@ await page.waitForURL('**/projects/ghost-data/', { timeout: 5000 }).catch(() => 
 check('palette navigates to case study', page.url().includes('projects/ghost-data/'));
 
 // Work filters, search and quick view.
+let projectsStarted = Date.now();
+await page.goto(`${origin}/projects/`, { waitUntil: 'networkidle' });
+check('direct Projects route shows branded loader', await page.locator('#preloader').isVisible());
+await page.waitForFunction(() => document.documentElement.classList.contains('rz-ready'), { timeout: 6000 });
+check('direct Projects route respects minimum', Date.now() - projectsStarted >= 1950);
 await go('projects/');
 check('Projects direct route loads', (await page.locator('h1').innerText()).includes('Built, shipped'));
 check('all case study routes are linked', (await page.locator('.work-row__title a').count()) === 6);
@@ -122,6 +146,53 @@ check('theme switches', (await page.locator('html').getAttribute('data-theme')) 
 await page.reload({ waitUntil: 'networkidle' });
 check('theme preference persists', (await page.locator('html').getAttribute('data-theme')) === switchedTheme);
 await page.click('[data-theme-toggle]');
+if (await page.locator('html').getAttribute('data-theme') !== 'light') await page.click('[data-theme-toggle]');
+await page.goto(`${origin}/projects/`, { waitUntil: 'networkidle' });
+await page.waitForFunction(() => document.documentElement.classList.contains('rz-ready'), { timeout: 6000 });
+const lightHeader = await page.locator('[data-header]').evaluate((header) => getComputedStyle(header).backgroundColor);
+check('light sticky header has opaque warm surface', lightHeader === 'rgba(245, 244, 240, 0.98)');
+const lightNav = await page.locator('.site-nav__link.is-active').evaluate((link) => getComputedStyle(link).color);
+check('light active navigation uses readable red', lightNav === 'rgb(201, 37, 30)');
+await page.click('[data-open-palette]');
+const lightPalette = await page.locator('.palette__panel').evaluate((panel) => getComputedStyle(panel).backgroundColor);
+check('light search palette is opaque porcelain', lightPalette === 'rgb(255, 255, 255)');
+await page.keyboard.press('Escape');
+await page.setViewportSize({ width: 390, height: 844 });
+await page.click('[data-open-menu]');
+const lightMenuSurface = await page.locator('.menu-dialog').evaluate((menu) => getComputedStyle(menu).backgroundColor);
+check('light mobile menu has an opaque background', lightMenuSurface === 'rgb(245, 244, 240)');
+const mobileActive = await page.locator('#menu .menu-dialog__nav a.is-active').evaluate((link) => getComputedStyle(link).color);
+check('mobile active navigation uses red', mobileActive === 'rgb(201, 37, 30)');
+await page.click('[data-close-menu]');
+await page.setViewportSize({ width: 1440, height: 1000 });
+const lightCta = await page.locator('.header-cta').evaluate((button) => ({
+  bg: getComputedStyle(button).backgroundColor,
+  fg: getComputedStyle(button).color
+}));
+check('light primary CTA uses signature red and white type', lightCta.bg === 'rgb(201, 37, 30)' && lightCta.fg === 'rgb(255, 255, 255)');
+const cta = page.locator('.header-cta');
+await cta.hover();
+await page.waitForTimeout(350);
+check('light CTA hover uses the darker red token', await cta.evaluate((button) => getComputedStyle(button).backgroundColor === 'rgb(179, 32, 27)'));
+const ctaBox = await cta.boundingBox();
+await page.mouse.move(ctaBox.x + ctaBox.width / 2, ctaBox.y + ctaBox.height / 2);
+await page.mouse.down();
+await page.waitForTimeout(350);
+check('light CTA pressed state uses the deepest red token', await cta.evaluate((button) => getComputedStyle(button).backgroundColor === 'rgb(146, 27, 22)'));
+await page.mouse.up();
+await cta.evaluate((button) => button.setAttribute('aria-disabled', 'true'));
+check('primary CTA disabled state is distinct', await cta.evaluate((button) => getComputedStyle(button).cursor === 'not-allowed'));
+await cta.evaluate((button) => { button.removeAttribute('aria-disabled'); button.setAttribute('aria-busy', 'true'); });
+check('primary CTA loading state shows an indicator', await cta.evaluate((button) => getComputedStyle(button, '::after').animationName === 'buttonSpin'));
+await cta.evaluate((button) => button.removeAttribute('aria-busy'));
+await page.click('[data-theme-toggle]');
+await page.evaluate(() => window.scrollTo(0, 200));
+await page.waitForTimeout(400);
+const darkHeader = await page.locator('[data-header]').evaluate((header) => getComputedStyle(header).backgroundColor);
+check('dark sticky header remains opaque on scroll', darkHeader === 'rgba(0, 0, 0, 0.92)');
+const darkNav = await page.locator('.site-nav__link.is-active').evaluate((link) => getComputedStyle(link).color);
+check('dark active navigation uses Hyper Red', darkNav === 'rgb(255, 59, 48)');
+await page.evaluate(() => window.scrollTo(0, 0));
 
 // Contact form validation.
 await go('contact.html');
@@ -135,12 +206,14 @@ await page.fill('#contact-message', 'A short test message for the contact form.'
 await page.click('[data-contact-form] button[type="submit"]');
 await page.waitForTimeout(300);
 check('contact form composes mailto', (await page.locator('[data-form-status]').innerText()).includes('Opening your email app'));
+check('contact composition keeps the portfolio page open', page.url().includes('/contact.html'));
 
 // Copy email.
 await page.click('[data-copy]');
 await page.waitForTimeout(300);
 const copied = await page.evaluate(() => navigator.clipboard.readText());
-check('copy email writes to clipboard', copied === 'devrohanzes@gmail.com');
+check('copy email writes to clipboard', copied === 'rohan922007@gmail.com');
+check('contact mailto uses current address', (await page.locator('.contact-email').getAttribute('href')) === 'mailto:rohan922007@gmail.com');
 
 // Resources filter.
 await go('resources.html');
@@ -172,6 +245,20 @@ await page.setViewportSize({ width: 1440, height: 1000 });
 await go('404.html');
 check('404 has one h1', (await page.locator('h1').count()) === 1);
 check('404 is noindex', (await page.locator('meta[name="robots"]').getAttribute('content')).includes('noindex'));
+
+const reducedPage = await context.newPage();
+await reducedPage.emulateMedia({ reducedMotion: 'reduce' });
+await reducedPage.goto(`${origin}/`, { waitUntil: 'networkidle' });
+check('reduced motion skips the loader without blocking content', await reducedPage.locator('#preloader').evaluate((loader) => getComputedStyle(loader).visibility === 'hidden') && await reducedPage.locator('h1').isVisible());
+await reducedPage.close();
+
+const fallbackPage = await context.newPage();
+await fallbackPage.route('**/assets/js/site*.js', (route) => route.abort());
+await fallbackPage.goto(`${origin}/`, { waitUntil: 'networkidle' });
+await fallbackPage.waitForFunction(() => document.documentElement.classList.contains('rz-ready'), { timeout: 7500 });
+const fallbackLoaderCount = await fallbackPage.locator('#preloader').count();
+check('loader watchdog reveals content if site scripts fail', await fallbackPage.locator('h1').isVisible() && (fallbackLoaderCount === 0 || await fallbackPage.locator('#preloader').evaluate((loader) => getComputedStyle(loader).visibility === 'hidden')));
+await fallbackPage.close();
 
 await browser.close();
 

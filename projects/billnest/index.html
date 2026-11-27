@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-base="../../">
+<html lang="en" data-base="../../" data-page="work" data-loader-page="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -56,9 +56,6 @@
     if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f5f4f0' : '#000000');
   } catch (e) {}
   try {
-    if (sessionStorage.getItem('rz_seen') === '1') d.classList.add('rz-seen');
-  } catch (e) {}
-  try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rz-reduced');
   } catch (e) {}
 })();
@@ -68,21 +65,23 @@
   body { margin: 0; background: #000; color: #f5f5f2; }
   html[data-theme="light"] { background: #f5f4f0; color-scheme: light; }
   html[data-theme="light"] body { background: #f5f4f0; color: #171717; }
-  .preloader { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #000; }
-  html:not(.js) .preloader, html.rz-seen .preloader { display: none; }
+  .preloader { position: fixed; inset: 0; z-index: 3000; display: none; place-items: center; background: #000; }
+  html.js[data-loader-page="yes"] .preloader, html.rz-loader-active .preloader { display: grid; }
+  html:not(.js) .preloader { display: none; }
   .preloader__inner { width: min(100% - 48px, 420px); }
   .preloader__mark { font-family: Georgia, serif; font-size: 72px; line-height: .9; color: #f5f5f2; }
   .preloader__mark span { color: #ff3b30; }
   .preloader__name { margin: 12px 0 40px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
   .preloader__status { margin: 0 0 12px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
   .preloader__track { height: 1px; background: #292929; overflow: hidden; }
-  .preloader__track span { display: block; height: 100%; width: 0; background: #c0c0c0; transition: width .5s cubic-bezier(.22,1,.36,1); }
+  .preloader__track span { display: block; height: 100%; width: 34%; background: #ff3b30; transform: translateX(-110%); animation: loaderSweep 1.2s linear infinite; }
+  .preloader__track span.is-complete { width: 100%; transform: none; animation: none; transition: width .35s cubic-bezier(.22,1,.36,1); }
+  @keyframes loaderSweep { to { transform: translateX(300%); } }
   html[data-theme="light"] .preloader { background: #f5f4f0; }
   html[data-theme="light"] .preloader__mark { color: #171717; }
   html[data-theme="light"] .preloader__name,
   html[data-theme="light"] .preloader__status { color: #77746f; }
   html[data-theme="light"] .preloader__track { background: #dedcd5; }
-  html[data-theme="light"] .preloader__track span { background: #777777; }
 </style>
 </head>
 <body class="page-case" data-page="work">
@@ -349,14 +348,14 @@
         <div>
           <p class="site-footer__heading">Elsewhere</p>
           <ul class="site-footer__list">
-            <li><a href="https://github.com/RohanKodesss" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="https://www.linkedin.com/in/rohan-kodess" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="https://www.instagram.com/rohanzes.core" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="mailto:devrohanzes@gmail.com">Email <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li>
+            <li><a href="https://github.com/RohanKodesss" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="https://www.linkedin.com/in/rohan-kodess" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="https://www.instagram.com/rohanzes.core" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="mailto:rohan922007@gmail.com">Email <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li>
           </ul>
         </div>
         <div>
           <p class="site-footer__heading">Now</p>
           <p class="site-footer__note">Open to work and collaborations. Based in India.</p>
           <p class="site-footer__note">I read everything. I usually reply within a day or two.</p>
-          <a class="site-footer__email" href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com</a>
+          <a class="site-footer__email" href="mailto:rohan922007@gmail.com">rohan922007@gmail.com</a>
         </div>
       </div>
     </div>
@@ -406,10 +405,10 @@
     </div>
     <h2 class="sr-only" id="menu-title">All pages</h2>
     <nav class="menu-dialog__nav" aria-label="All pages">
-      <a href="../../projects/" style="--i:0"><span>Projects</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../about.html" style="--i:1"><span>About</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../expertise.html" style="--i:2"><span>Expertise</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../journey.html" style="--i:3"><span>Journey</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../contact.html" style="--i:4"><span>Contact</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../lab.html" style="--i:5"><span>Lab</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../journal.html" style="--i:6"><span>Journal</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../resources.html" style="--i:7"><span>Resources</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../now.html" style="--i:8"><span>Now</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../resume.html" style="--i:9"><span>Résumé</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      <a class="is-active" href="../../projects/" style="--i:0" aria-current="page"><span>Projects</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a class="" href="../../about.html" style="--i:1"><span>About</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a class="" href="../../expertise.html" style="--i:2"><span>Expertise</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a class="" href="../../journey.html" style="--i:3"><span>Journey</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a class="" href="../../contact.html" style="--i:4"><span>Contact</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a class="" href="../../lab.html" style="--i:5"><span>Lab</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a class="" href="../../journal.html" style="--i:6"><span>Journal</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a class="" href="../../resources.html" style="--i:7"><span>Resources</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a class="" href="../../now.html" style="--i:8"><span>Now</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a class="" href="../../resume.html" style="--i:9"><span>Résumé</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
     </nav>
     <div class="menu-dialog__foot">
-      <a href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com</a>
+      <a href="mailto:rohan922007@gmail.com">rohan922007@gmail.com</a>
       <div>
         <a href="https://github.com/RohanKodesss" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/rohan-kodess" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/rohanzes.core" target="_blank" rel="noopener noreferrer">Instagram</a>
       </div>
@@ -426,15 +425,15 @@
 <script src="../../assets/js/site-data.js" defer></script>
 <script src="../../assets/js/site.js" defer></script>
 <script>
-setTimeout(function () {
-  var d = document.documentElement;
-  if (!d.classList.contains('rz-ready')) {
-    d.classList.add('rz-ready', 'rz-seen');
-    document.body.classList.add('is-ready');
-    var p = document.getElementById('preloader');
-    if (p) p.remove();
-  }
-}, 4500);
+window.setTimeout(function () {
+  var root = document.documentElement;
+  if (root.classList.contains('rz-ready')) return;
+  root.classList.add('rz-ready');
+  root.classList.remove('rz-loader-active');
+  if (document.body) document.body.classList.remove('is-locked');
+  var loader = document.getElementById('preloader');
+  if (loader) loader.remove();
+}, 6500);
 </script>
 </body>
 </html>

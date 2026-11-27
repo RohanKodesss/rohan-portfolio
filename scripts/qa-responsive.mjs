@@ -20,45 +20,51 @@ page.on('console', (message) => {
   if (message.type() === 'error') errors.push(message.text());
 });
 
-for (const route of routes) {
-  for (const width of widths) {
-    await page.setViewportSize({ width, height: 900 });
-    const response = await page.goto(`${origin}/${route}`, { waitUntil: 'load' });
-    await page.evaluate(() => document.fonts.ready);
-    const dimensions = await page.evaluate(() => {
-      const viewport = document.documentElement.clientWidth;
-      const describe = (element) => ({
-        tag: element.tagName.toLowerCase(),
-        className: typeof element.className === 'string' ? element.className : '',
-        right: Math.round(element.getBoundingClientRect().right),
-        left: Math.round(element.getBoundingClientRect().left),
-        width: Math.round(element.getBoundingClientRect().width),
-        grid: getComputedStyle(element).gridTemplateColumns
+for (const theme of ['dark', 'light']) {
+  await page.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
+  await page.evaluate((value) => localStorage.setItem('rz-theme', value), theme);
+  for (const route of routes) {
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 900 });
+      const response = await page.goto(`${origin}/${route}`, { waitUntil: 'load' });
+      await page.evaluate(() => document.fonts.ready);
+      const dimensions = await page.evaluate(() => {
+        const viewport = document.documentElement.clientWidth;
+        const describe = (element) => ({
+          tag: element.tagName.toLowerCase(),
+          className: typeof element.className === 'string' ? element.className : '',
+          right: Math.round(element.getBoundingClientRect().right),
+          left: Math.round(element.getBoundingClientRect().left),
+          width: Math.round(element.getBoundingClientRect().width),
+          grid: getComputedStyle(element).gridTemplateColumns
+        });
+        const overflow = [...document.body.querySelectorAll('*')]
+          .map((element) => ({
+            ...describe(element),
+            ancestors: [element.parentElement, element.parentElement?.parentElement, element.parentElement?.parentElement?.parentElement]
+              .filter(Boolean).map(describe)
+          }))
+          .filter((element) => element.right > viewport + 1 || element.left < -1)
+          .slice(0, 5);
+        return {
+          viewport,
+          theme: document.documentElement.getAttribute('data-theme'),
+          document: document.documentElement.scrollWidth,
+          body: document.body.scrollWidth,
+          overflow
+        };
       });
-      const overflow = [...document.body.querySelectorAll('*')]
-        .map((element) => ({
-          ...describe(element),
-          ancestors: [element.parentElement, element.parentElement?.parentElement, element.parentElement?.parentElement?.parentElement]
-            .filter(Boolean).map(describe)
-        }))
-        .filter((element) => element.right > viewport + 1 || element.left < -1)
-        .slice(0, 5);
-      return {
-        viewport,
-        document: document.documentElement.scrollWidth,
-        body: document.body.scrollWidth,
-        overflow
-      };
-    });
-    if (!response?.ok()) failures.push(`${route || '/'} at ${width}px: HTTP ${response?.status()}`);
-    if (dimensions.document > dimensions.viewport || dimensions.body > dimensions.viewport) {
-      failures.push(`${route || '/'} at ${width}px: overflow ${JSON.stringify(dimensions)}`);
+      if (!response?.ok()) failures.push(`${theme} ${route || '/'} at ${width}px: HTTP ${response?.status()}`);
+      if (dimensions.theme !== theme) failures.push(`${route || '/'} at ${width}px: theme was ${dimensions.theme}, expected ${theme}`);
+      if (dimensions.document > dimensions.viewport || dimensions.body > dimensions.viewport) {
+        failures.push(`${theme} ${route || '/'} at ${width}px: overflow ${JSON.stringify(dimensions)}`);
+      }
     }
   }
 }
 
 await browser.close();
-console.log(`Checked ${routes.length} routes at ${widths.length} widths (${routes.length * widths.length} layouts).`);
+console.log(`Checked ${routes.length} routes in both themes at ${widths.length} widths (${routes.length * widths.length * 2} layouts).`);
 if (failures.length) console.log(failures.join('\n'));
 if (errors.length) console.log(`Browser errors:\n${[...new Set(errors)].join('\n')}`);
 if (failures.length || errors.length) process.exitCode = 1;

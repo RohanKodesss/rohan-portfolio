@@ -547,6 +547,7 @@ ${contactBand(base)}
 
   return layout({
     page: 'work',
+    loader: true,
     active: 'work',
     base,
     path: 'projects/',
@@ -1540,6 +1541,7 @@ ${relatedProjects(project.slug, base)}
 
   return layout({
     page: 'work',
+    loader: false,
     active: 'work',
     base,
     path,

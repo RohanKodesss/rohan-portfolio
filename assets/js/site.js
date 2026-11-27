@@ -7,6 +7,7 @@
   var body = doc.body;
   var base = root.getAttribute('data-base') || '';
   var data = window.RZ_DATA || { pages: [], projects: [], articles: [], resources: [], lab: [], expertise: [] };
+  var email = data.email || '';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(pointer: fine)').matches;
 
@@ -74,51 +75,80 @@
   /* ---------- Preloader ---------- */
   (function preloader() {
     var el = $('#preloader');
-    var seen = false;
+    var page = body.getAttribute('data-page');
+    var loaderPage = root.getAttribute('data-loader-page') === 'yes';
+    var transitionStarted = 0;
     try {
-      seen = sessionStorage.getItem('rz_seen') === '1';
-    } catch (error) {
-      seen = false;
+      transitionStarted = Number(sessionStorage.getItem('rz_projects_transition')) || 0;
+      sessionStorage.removeItem('rz_projects_transition');
+    } catch (error) {}
+
+    var arrivedFromProjectsTransition = transitionStarted > 0 && page === 'work' && /\/projects\/?$/.test(location.pathname);
+    var shouldShow = loaderPage || arrivedFromProjectsTransition;
+
+    if (el && !reduced) {
+      doc.addEventListener('click', function (event) {
+        var anchor = event.target.closest && event.target.closest('a[href]');
+        if (!anchor || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (anchor.target && anchor.target !== '_self' || anchor.hasAttribute('download')) return;
+        var destination;
+        try { destination = new URL(anchor.href, location.href); } catch (error) { return; }
+        if (destination.origin !== location.origin || destination.pathname.replace(/\/+$/, '') !== '/projects') return;
+        if (location.pathname.replace(/\/+$/, '') === '/projects') return;
+
+        event.preventDefault();
+        root.classList.remove('rz-ready');
+        root.classList.add('rz-loader-active');
+        body.classList.add('is-locked');
+        var statusNode = $('#preloader-status');
+        if (statusNode) statusNode.textContent = 'Opening projects';
+        window.setTimeout(function () {
+          try { sessionStorage.setItem('rz_projects_transition', String(Date.now())); } catch (error) {}
+          location.assign(destination.href);
+        }, 2000);
+      });
     }
 
-    if (!el) {
+    if (!el || reduced || !shouldShow) {
       root.classList.add('rz-ready');
       return;
     }
 
-    if (seen || reduced || body.getAttribute('data-page') !== 'home') {
-      root.classList.add('rz-ready');
-      el.remove();
-      return;
-    }
-
+    root.classList.add('rz-loader-active');
     body.classList.add('is-locked');
     var status = $('#preloader-status');
     var bar = $('#preloader-bar');
     if (status) status.textContent = 'Preparing interface';
+
+    var started = arrivedFromProjectsTransition ? transitionStarted : Date.now();
+    var loaded = doc.readyState === 'complete';
     var finished = false;
-    var fallback = window.setTimeout(finish, 1800);
+    var fallback = window.setTimeout(function () {
+      loaded = true;
+      maybeFinish();
+    }, 4500);
+
     function finish() {
       if (finished) return;
       finished = true;
       window.clearTimeout(fallback);
       if (status) status.textContent = 'Experience ready';
-      if (bar) bar.style.width = '100%';
+      if (bar) bar.classList.add('is-complete');
       root.classList.add('rz-ready');
+      root.classList.remove('rz-loader-active');
       body.classList.remove('is-locked');
-      try {
-        sessionStorage.setItem('rz_seen', '1');
-      } catch (error) {}
-      setTimeout(function () {
-        if (el.parentNode) el.remove();
-      }, 650);
+      window.setTimeout(function () { if (el.parentNode) el.remove(); }, 650);
     }
 
-    if (doc.readyState === 'complete') {
+    function maybeFinish() {
+      if (!loaded || Date.now() - started < 2000) return;
       finish();
-    } else {
-      window.addEventListener('load', finish, { once: true });
     }
+
+    var minRemaining = Math.max(0, 2000 - (Date.now() - started));
+    window.setTimeout(maybeFinish, minRemaining);
+    if (loaded) maybeFinish();
+    else window.addEventListener('load', function () { loaded = true; maybeFinish(); }, { once: true });
   })();
 
   /* ---------- Header and scroll progress ---------- */
@@ -864,7 +894,7 @@
       },
       contact: function () {
         printLines([
-          'Email     devrohanzes@gmail.com',
+          'Email     ' + email,
           'GitHub    github.com/RohanKodesss',
           'LinkedIn  linkedin.com/in/rohan-kodess',
           'Page      contact.html'
@@ -892,7 +922,7 @@
         window.location.href = withBase('journal.html');
       },
       email: function () {
-        window.location.href = 'mailto:devrohanzes@gmail.com';
+        window.location.href = 'mailto:' + email;
         print('Opening your email app.');
       },
       sudo: function () {
@@ -1115,10 +1145,10 @@
       var subject = '[Portfolio] ' + reason + ' from ' + name;
       var bodyText = ['Name: ' + name, 'Email: ' + email, 'Reason: ' + reason, '', message].join('\n');
       var href =
-        'mailto:devrohanzes@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
+        'mailto:' + email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
 
       if (status) status.textContent = 'Opening your email app. Nothing has been sent yet.';
-      window.location.href = href;
+      window.open(href, '_blank', 'noopener,noreferrer');
     });
   })();
 

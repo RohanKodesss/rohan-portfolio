@@ -6,7 +6,7 @@ export const site = {
   fullName: 'Rohan Kumar',
   role: 'Developer and creative technologist',
   location: 'India',
-  email: 'devrohanzes@gmail.com',
+  email: 'rohan922007@gmail.com',
   url: 'https://rohan-zes.run-on.dev',
   statement: 'Building ideas into experiences.',
   intro:
@@ -20,7 +20,7 @@ export const site = {
     { label: 'GitHub', handle: 'RohanKodesss', href: 'https://github.com/RohanKodesss', external: true },
     { label: 'LinkedIn', handle: 'rohan-kodess', href: 'https://www.linkedin.com/in/rohan-kodess', external: true },
     { label: 'Instagram', handle: 'rohanzes.core', href: 'https://www.instagram.com/rohanzes.core', external: true },
-    { label: 'Email', handle: 'devrohanzes@gmail.com', href: 'mailto:devrohanzes@gmail.com', external: false }
+    { label: 'Email', handle: 'rohan922007@gmail.com', href: 'mailto:rohan922007@gmail.com', external: false }
   ]
 };
 

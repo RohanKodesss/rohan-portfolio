@@ -138,7 +138,7 @@ export const footer = (base = '') => `
   </div>
 </footer>`;
 
-export const overlays = (base = '') => `
+export const overlays = (base = '', active = '') => `
 <div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
 <button class="to-top" type="button" data-to-top aria-label="Back to top">${icon('arrow')}</button>
 <div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
@@ -177,7 +177,9 @@ export const overlays = (base = '') => `
       ${[...nav, ...moreNav]
         .map(
           (item, index) =>
-            `<a href="${base}${item.href}" style="--i:${index}"><span>${esc(item.label)}</span>${icon('arrow')}</a>`
+            `<a class="${item.key === active ? 'is-active' : ''}" href="${base}${item.href}" style="--i:${index}"${
+              item.key === active ? ' aria-current="page"' : ''
+            }><span>${esc(item.label)}</span>${icon('arrow')}</a>`
         )
         .join('')}
     </nav>
@@ -217,7 +219,8 @@ export const layout = ({
   description = '',
   ogImage = '',
   ogImageWidth = 1200,
-  ogImageHeight = 630
+  ogImageHeight = 630,
+  loader = page === 'home'
 }) => {
   const meta = pages[page] || pages.home;
   const pageTitle = title || meta.title;
@@ -227,7 +230,7 @@ export const layout = ({
   const socialImage = ogImage || `${site.url}/assets/img/og.jpg`;
 
   return `<!DOCTYPE html>
-<html lang="en" data-base="${base}">
+<html lang="en" data-base="${base}" data-page="${page}" data-loader-page="${loader ? 'yes' : 'no'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -284,9 +287,6 @@ ${structuredData ? `<script type="application/ld+json">${JSON.stringify(structur
     if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f5f4f0' : '#000000');
   } catch (e) {}
   try {
-    if (sessionStorage.getItem('rz_seen') === '1') d.classList.add('rz-seen');
-  } catch (e) {}
-  try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rz-reduced');
   } catch (e) {}
 })();
@@ -296,21 +296,23 @@ ${structuredData ? `<script type="application/ld+json">${JSON.stringify(structur
   body { margin: 0; background: #000; color: #f5f5f2; }
   html[data-theme="light"] { background: #f5f4f0; color-scheme: light; }
   html[data-theme="light"] body { background: #f5f4f0; color: #171717; }
-  .preloader { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #000; }
-  html:not(.js) .preloader, html.rz-seen .preloader { display: none; }
+  .preloader { position: fixed; inset: 0; z-index: 3000; display: none; place-items: center; background: #000; }
+  html.js[data-loader-page="yes"] .preloader, html.rz-loader-active .preloader { display: grid; }
+  html:not(.js) .preloader { display: none; }
   .preloader__inner { width: min(100% - 48px, 420px); }
   .preloader__mark { font-family: Georgia, serif; font-size: 72px; line-height: .9; color: #f5f5f2; }
   .preloader__mark span { color: #ff3b30; }
   .preloader__name { margin: 12px 0 40px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
   .preloader__status { margin: 0 0 12px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
   .preloader__track { height: 1px; background: #292929; overflow: hidden; }
-  .preloader__track span { display: block; height: 100%; width: 0; background: #c0c0c0; transition: width .5s cubic-bezier(.22,1,.36,1); }
+  .preloader__track span { display: block; height: 100%; width: 34%; background: #ff3b30; transform: translateX(-110%); animation: loaderSweep 1.2s linear infinite; }
+  .preloader__track span.is-complete { width: 100%; transform: none; animation: none; transition: width .35s cubic-bezier(.22,1,.36,1); }
+  @keyframes loaderSweep { to { transform: translateX(300%); } }
   html[data-theme="light"] .preloader { background: #f5f4f0; }
   html[data-theme="light"] .preloader__mark { color: #171717; }
   html[data-theme="light"] .preloader__name,
   html[data-theme="light"] .preloader__status { color: #77746f; }
   html[data-theme="light"] .preloader__track { background: #dedcd5; }
-  html[data-theme="light"] .preloader__track span { background: #777777; }
 </style>
 </head>
 <body class="${bodyClass}" data-page="${page}">
@@ -322,19 +324,19 @@ ${header(active, base)}
 ${content}
 </main>
 ${footer(base)}
-${overlays(base)}
+${overlays(base, active)}
 <script src="${base}assets/js/site-data.js" defer></script>
 <script src="${base}assets/js/site.js" defer></script>
 <script>
-setTimeout(function () {
-  var d = document.documentElement;
-  if (!d.classList.contains('rz-ready')) {
-    d.classList.add('rz-ready', 'rz-seen');
-    document.body.classList.add('is-ready');
-    var p = document.getElementById('preloader');
-    if (p) p.remove();
-  }
-}, 4500);
+window.setTimeout(function () {
+  var root = document.documentElement;
+  if (root.classList.contains('rz-ready')) return;
+  root.classList.add('rz-ready');
+  root.classList.remove('rz-loader-active');
+  if (document.body) document.body.classList.remove('is-locked');
+  var loader = document.getElementById('preloader');
+  if (loader) loader.remove();
+}, 6500);
 </script>
 </body>
 </html>`;

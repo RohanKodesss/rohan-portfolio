@@ -23,7 +23,11 @@ let total = 0;
 
 for (const path of pages) {
   await page.goto(`${origin}/${path}`, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(1200);
+  await page.waitForFunction(() => document.documentElement.classList.contains('rz-ready'), { timeout: 7000 });
+  await page.waitForFunction(() => {
+    const loader = document.getElementById('preloader');
+    return !loader || getComputedStyle(loader).display === 'none' || getComputedStyle(loader).visibility === 'hidden';
+  }, { timeout: 2000 });
   await page.addScriptTag({ content: axeSource });
   for (const theme of ['dark', 'light']) {
     await page.evaluate((value) => {

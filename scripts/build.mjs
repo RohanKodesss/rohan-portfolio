@@ -98,6 +98,7 @@ const pageIndex = [
 ];
 
 const siteData = {
+  email: site.email,
   pages: pageIndex,
   projects: projects.map((project) => ({
     slug: project.slug,

@@ -190,7 +190,7 @@ await write('sitemap.xml', sitemap);
 
 await write(
   'robots.txt',
-  `User-agent: *\nAllow: /\nDisallow: /classic/\nDisallow: /docs/\nDisallow: /analytics/\nDisallow: /api/\n\nSitemap: ${site.url}/sitemap.xml\n`
+  `User-agent: *\nAllow: /\nDisallow: /classic/\nDisallow: /docs/\nDisallow: /api/\n\nSitemap: ${site.url}/sitemap.xml\n`
 );
 
 await write(

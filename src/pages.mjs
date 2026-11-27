@@ -46,41 +46,6 @@ const capabilityStrip = () => `
   </div>
 </div>`;
 
-const ghostCardVisual = () => `
-<div class="mini-artifact" aria-hidden="true">
-  <div class="mini-artifact__bar"><span>ghost-data / audit</span><span>9 stages</span></div>
-  <ol class="mini-pipeline">
-    ${[
-      ['01', 'Ingest', 'requests, identities'],
-      ['02', 'Resolve', 'current + historical ids'],
-      ['03', 'Parse', 'SQL, JSON, logs, PDF'],
-      ['04', 'Reconstruct', 'state at audit_at'],
-      ['05', 'Decide', 'complete or incomplete'],
-      ['06', 'Compile', 'ordered remediation']
-    ]
-      .map(
-        ([index, name, note]) =>
-          `<li><span>${index}</span><strong>${name}</strong><em>${note}</em></li>`
-      )
-      .join('')}
-  </ol>
-  <div class="mini-artifact__foot">
-    <span><strong>518</strong> cases</span>
-    <span><strong>1.4s</strong> run</span>
-    <span><strong>32/32</strong> sample status</span>
-  </div>
-</div>`;
-
-const featuredVisual = (project, base) => {
-  if (project.slug === 'ghost-data') return ghostCardVisual();
-  if (project.image) {
-    return `<figure class="feature__figure">
-      <img src="${base}${project.image.src}" alt="${esc(project.image.alt)}" width="1440" height="1000" loading="lazy" decoding="async">
-    </figure>`;
-  }
-  return '';
-};
-
 const featureCard = (project, index, base = '') => `
 <article class="feature" data-reveal>
   <div class="feature__head">
@@ -89,21 +54,18 @@ const featureCard = (project, index, base = '') => `
       <p class="feature__meta">${esc(project.category)} <span aria-hidden="true">·</span> ${esc(
   project.year
 )} <span aria-hidden="true">·</span> ${esc(project.status)}</p>
-      <h3 class="feature__title"><a href="${base}projects/${project.slug}/">${esc(project.title)}</a></h3>
+      <h3 class="feature__title"><a href="${base}projects/${project.slug}/" data-umami-event="project-open" data-umami-event-project="${esc(project.slug)}">${esc(project.title)}</a></h3>
     </div>
-    <a class="feature__arrow" href="${base}projects/${project.slug}/" aria-label="Read the ${esc(
+    <a class="feature__arrow" href="${base}projects/${project.slug}/" data-umami-event="project-open" data-umami-event-project="${esc(project.slug)}" aria-label="Read the ${esc(
   project.title
 )} case study">${icon('arrow-up-right')}</a>
   </div>
-  <div class="feature__grid">
+  <div class="feature__grid feature__grid--text-only">
     <div class="feature__copy">
       <p class="feature__summary">${esc(project.summary)}</p>
       <p class="feature__detail">${esc(project.card)}</p>
       ${tagList(project.tags)}
       ${projectLinks(project, base, { compact: true })}
-    </div>
-    <div class="feature__visual">
-      ${featuredVisual(project, base)}
     </div>
   </div>
 </article>`;
@@ -116,7 +78,7 @@ const terminal = (base = '') => `
     <span class="terminal__hint">type <b>help</b></span>
   </div>
   <div class="terminal__body" data-terminal-output aria-live="polite">
-    <p><span class="terminal__accent">Rohan.Zes shell</span> v1.0, November 2026</p>
+    <p><span class="terminal__accent">Rohan shell</span> v1.0, November 2026</p>
     <p>An honest interface to the rest of this site.</p>
     <p class="terminal__muted">Type <b>help</b> for commands, or <b>work</b> to start.</p>
   </div>
@@ -494,17 +456,6 @@ ${pageHero({
           )}" data-title="${esc(project.title)}" data-year="${esc(project.year)}" data-order="${project.order}" data-featured="${
             project.featured ? 'true' : 'false'
           }" data-reveal>
-          <div class="work-row__media">
-            ${
-              project.image
-                ? `<img src="${base}${project.image.src}" alt="${esc(project.image.alt)}" width="1440" height="1000" loading="lazy" decoding="async">`
-                : `<div class="work-row__placeholder">${
-                    project.diagram === 'ghost'
-                      ? '<span>9 stages</span><strong>518</strong><span>cases audited</span>'
-                      : '<span>Bill table</span><strong>1</strong><span>source of truth</span>'
-                  }</div>`
-            }
-          </div>
           <div class="work-row__body">
             <div class="work-row__meta">
               <span>0${index + 1}</span>
@@ -512,19 +463,19 @@ ${pageHero({
               <span>${esc(project.year)}</span>
               <span class="work-row__status">${esc(project.status)}</span>
             </div>
-            <h2 class="work-row__title"><a href="${base}projects/${project.slug}/">${esc(project.title)}</a></h2>
+            <h2 class="work-row__title"><a href="${base}projects/${project.slug}/" data-umami-event="project-open" data-umami-event-project="${esc(project.slug)}">${esc(project.title)}</a></h2>
             <p class="work-row__summary">${esc(project.summary)}</p>
             ${tagList(project.tags)}
             <div class="work-row__actions">
-              <a class="text-link" href="${base}projects/${project.slug}/">Case study ${icon('arrow')}</a>
+              <a class="text-link" href="${base}projects/${project.slug}/" data-umami-event="project-open" data-umami-event-project="${esc(project.slug)}">Case study ${icon('arrow')}</a>
               ${
                 project.links?.live
-                  ? `<a class="text-link" href="${project.links.live}" target="_blank" rel="noopener noreferrer">Live ${icon(
+                  ? `<a class="text-link" href="${project.links.live}" data-umami-event="project-link" data-umami-event-project="${esc(project.slug)}" data-umami-event-kind="live" target="_blank" rel="noopener noreferrer">Live ${icon(
                       'arrow-up-right'
                     )}</a>`
                   : ''
               }
-              <button class="text-link text-link--button" type="button" data-quickview="${project.slug}">Quick view ${icon(
+              <button class="text-link text-link--button" type="button" data-quickview="${project.slug}" data-umami-event="project-quick-view" data-umami-event-project="${esc(project.slug)}">Quick view ${icon(
                 'plus'
               )}</button>
             </div>
@@ -558,7 +509,7 @@ ${contactBand(base)}
       '@graph': [
         {
           '@type': 'CollectionPage',
-          name: 'Projects by Rohan.Zes',
+          name: 'Projects by Rohan',
           description: pages.work.description,
           url: `${site.url}/projects/`,
           hasPart: projects.map((project) => ({
@@ -578,6 +529,51 @@ ${contactBand(base)}
     }
   });
 };
+
+export const analyticsPage = () => layout({
+  page: 'analytics',
+  active: '',
+  base: '../',
+  path: 'analytics/',
+  title: 'Private analytics | Rohan',
+  description: 'Private website analytics dashboard.',
+  noindex: true,
+  analyticsPage: true,
+  loader: false,
+  content: `
+<section class="analytics-shell" data-ui="analytics">
+  <div class="container">
+    <div class="analytics-heading">
+      <div><p class="section-label">Private dashboard</p><h1>Site analytics</h1><p class="section-intro">Real traffic and project activity recorded by Umami.</p></div>
+      <label class="analytics-range">Date range <select id="analytics-range" aria-label="Date range"><option value="today">Today</option><option value="7d" selected>Last 7 days</option><option value="30d">Last 30 days</option><option value="90d">Last 90 days</option></select></label>
+    </div>
+    <p class="analytics-status" id="analytics-status" role="status" aria-live="polite">Checking dashboard access…</p>
+    <form id="analytics-login" class="analytics-login" hidden>
+      <label for="analytics-password">Dashboard password</label>
+      <div><input id="analytics-password" name="password" type="password" autocomplete="current-password" required><button class="btn btn--primary btn--small" type="submit">Sign in</button></div>
+      <p id="analytics-login-error" class="analytics-error" role="alert" hidden></p>
+    </form>
+    <div id="analytics-dashboard" hidden>
+      <div class="analytics-toolbar"><p>Umami website data</p><button class="text-link" id="analytics-logout" type="button">Sign out</button></div>
+      <div class="analytics-metrics" aria-label="Overview metrics">
+        <article><p>Page views</p><strong id="metric-pageviews"></strong></article>
+        <article><p>Unique visitors</p><strong id="metric-visitors"></strong></article>
+        <article><p>Sessions</p><strong id="metric-sessions"></strong></article>
+        <article><p>Avg. visit duration</p><strong id="metric-duration"></strong></article>
+      </div>
+      <div class="analytics-grid">
+        <section class="analytics-panel analytics-panel--trend"><h2>Traffic over time</h2><p id="traffic-summary" class="analytics-caption">Page views and sessions by day.</p><div id="traffic-chart" class="analytics-chart" role="img" aria-label="Traffic trend chart"></div></section>
+        <section class="analytics-panel"><h2>Project engagement</h2><p class="analytics-caption">Project pages and tracked project actions.</p><div id="analytics-events" class="analytics-list"></div></section>
+        <section class="analytics-panel"><h2>Most visited pages</h2><div id="analytics-pages" class="analytics-list"></div></section>
+        <section class="analytics-panel"><h2>Traffic sources</h2><div id="analytics-referrers" class="analytics-list"></div></section>
+        <section class="analytics-panel"><h2>Devices</h2><div id="analytics-devices" class="analytics-list"></div></section>
+        <section class="analytics-panel"><h2>Browsers</h2><div id="analytics-browsers" class="analytics-list"></div></section>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="/assets/js/analytics.js" defer></script>`
+});
 
 export const expertisePage = () => {
   const base = '';

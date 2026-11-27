@@ -4,7 +4,7 @@ window.RZ_DATA = {
   "pages": [
     {
       "title": "Home",
-      "meta": "Rohan.Zes",
+      "meta": "Rohan",
       "href": "index.html"
     },
     {
@@ -80,9 +80,7 @@ window.RZ_DATA = {
         "SHA-256 identity matching",
         "AI-assisted development"
       ],
-      "links": {},
-      "image": null,
-      "imageAlt": null
+      "links": {}
     },
     {
       "slug": "smartpill",
@@ -108,9 +106,7 @@ window.RZ_DATA = {
         "bcrypt",
         "Vercel"
       ],
-      "links": {},
-      "image": "assets/img/projects/smartpill.jpg",
-      "imageAlt": "SmartPill dashboard showing today's medications, adherence and a health overview."
+      "links": {}
     },
     {
       "slug": "lurkr",
@@ -137,9 +133,7 @@ window.RZ_DATA = {
       "links": {
         "live": "https://lurkr-bsr.vercel.app",
         "repo": "https://github.com/RohanKodesss/Lurkr"
-      },
-      "image": "assets/img/projects/lurkr.jpg",
-      "imageAlt": "The Lurkr home page with a security scanner and four live signal panels."
+      }
     },
     {
       "slug": "repoquest",
@@ -166,9 +160,7 @@ window.RZ_DATA = {
       "links": {
         "live": "https://repoquestt.vercel.app",
         "repo": "https://github.com/RohanKodesss/Repoquest"
-      },
-      "image": "assets/img/projects/repoquest.jpg",
-      "imageAlt": "The RepoQuest start screen with a repository URL field and a Check Repo button."
+      }
     },
     {
       "slug": "inkloom",
@@ -193,9 +185,7 @@ window.RZ_DATA = {
       "links": {
         "live": "https://inkloom.art",
         "repo": "https://github.com/RohanKodesss/inkloom"
-      },
-      "image": "assets/img/projects/inkloom.jpg",
-      "imageAlt": "The Inkloom home page, headlined Logos, built the way designers build them."
+      }
     },
     {
       "slug": "billnest",
@@ -220,9 +210,7 @@ window.RZ_DATA = {
       ],
       "links": {
         "repo": "https://github.com/RohanKodesss/BillNest-"
-      },
-      "image": null,
-      "imageAlt": null
+      }
     }
   ],
   "articles": [

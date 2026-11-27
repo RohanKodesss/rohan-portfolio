@@ -1,4 +1,4 @@
-/* Rohan.Zes: site behaviour. No dependencies, no tracking. */
+/* Rohan: site behaviour. No dependencies. */
 (function () {
   'use strict';
 
@@ -576,25 +576,6 @@
     var projects = data.projects || [];
 
     var render = function (project) {
-      var media = '';
-      if (project.image) {
-        media =
-          '<div class="quickview__media"><img src="' +
-          withBase(project.image) +
-          '" alt="' +
-          escapeHtml(project.imageAlt || project.title + ' screenshot') +
-          '" width="1440" height="1000" loading="lazy"></div>';
-      } else {
-        media =
-          '<div class="quickview__media"><div class="work-row__placeholder"><span>' +
-          escapeHtml(project.category) +
-          '</span><strong>' +
-          escapeHtml(project.title) +
-          '</strong><span>' +
-          escapeHtml(project.status) +
-          '</span></div></div>';
-      }
-
       var actions =
         '<a class="btn btn--primary btn--small" href="' +
         withBase('work/' + project.slug + '.html') +
@@ -614,7 +595,6 @@
       }
 
       bodyEl.innerHTML =
-        media +
         '<div class="quickview__content">' +
         '<p class="quickview__meta">' +
         escapeHtml(project.category) +
@@ -837,7 +817,7 @@
       },
       whoami: function () {
         printLines([
-          'Rohan Kumar, also Rohan.Zes.',
+          'Rohan Kumar.',
           'Developer and creative technologist in India.',
           'Builds web products, applied AI tools and small useful interfaces.',
           'Status: open to work and collaborations.'

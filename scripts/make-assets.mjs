@@ -35,7 +35,7 @@ h1 em{font-style:italic;color:#D9D9D6}
 .meta strong{display:block;color:#F5F5F2;font-weight:400}
 </style></head><body>
 <div class="frame"></div>
-<div class="top"><span>Rohan<span class="dot">.</span>Zes</span><span>Portfolio 2026</span></div>
+<div class="top"><span>Rohan</span><span>Portfolio 2026</span></div>
 <h1>Building <em>ideas</em><br>into experiences.</h1>
 <div class="bottom">
   <p>Developer and creative technologist in India. Products, interfaces and applied AI, from first sketch to live URL.</p>
@@ -43,7 +43,7 @@ h1 em{font-style:italic;color:#D9D9D6}
 </div>
 </body></html>`);
 await og.evaluate(() => document.fonts.ready);
-await og.waitForTimeout(200);
+await og.waitForTimeout(1200);
 await og.screenshot({ path: join(root, 'assets/img/og.jpg'), type: 'jpeg', quality: 90 });
 console.log('assets/img/og.jpg');
 

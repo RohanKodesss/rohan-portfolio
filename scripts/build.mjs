@@ -14,6 +14,7 @@ import {
   resourcesPage,
   nowPage,
   contactPage,
+  analyticsPage,
   notFoundPage,
   resumePage,
   articlePage,
@@ -36,7 +37,7 @@ const redirectPage = (destination, label) => `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${label} moved | Rohan.Zes</title>
+<title>${label} moved | Rohan</title>
 <meta name="description" content="${label} has moved to the Projects section.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="${site.url}${destination}">
@@ -46,7 +47,7 @@ const redirectPage = (destination, label) => `<!DOCTYPE html>
 <body><main><h1>${label} moved</h1><p><a href="${destination}">Continue to ${label}</a></p></main></body>
 </html>`;
 
-console.log('\nRohan.Zes static build\n');
+console.log('\nRohan static build\n');
 
 const rootPages = [
   ['index.html', homePage()],
@@ -59,6 +60,7 @@ const rootPages = [
   ['resources.html', resourcesPage()],
   ['now.html', nowPage()],
   ['contact.html', contactPage()],
+  ['analytics/index.html', analyticsPage()],
   ['resume.html', resumePage()],
   ['404.html', notFoundPage()]
 ];
@@ -84,7 +86,7 @@ for (const article of articles) {
 }
 
 const pageIndex = [
-  { title: 'Home', meta: 'Rohan.Zes', href: 'index.html' },
+  { title: 'Home', meta: 'Rohan', href: 'index.html' },
   { title: 'Projects', meta: `${projects.length} case studies`, href: 'projects/' },
   { title: 'About', meta: 'The short version', href: 'about.html' },
   { title: 'Expertise', meta: 'Tools and judgment', href: 'expertise.html' },
@@ -110,9 +112,7 @@ const siteData = {
     summary: project.summary,
     tags: project.tags,
     stack: project.stack,
-    links: project.links || {},
-    image: project.image ? project.image.src : null,
-    imageAlt: project.image ? project.image.alt : null
+    links: project.links || {}
   })),
   articles: articles.map((article) => ({
     slug: article.slug,
@@ -190,15 +190,15 @@ await write('sitemap.xml', sitemap);
 
 await write(
   'robots.txt',
-  `User-agent: *\nAllow: /\nDisallow: /classic/\nDisallow: /docs/\n\nSitemap: ${site.url}/sitemap.xml\n`
+  `User-agent: *\nAllow: /\nDisallow: /classic/\nDisallow: /docs/\nDisallow: /analytics/\nDisallow: /api/\n\nSitemap: ${site.url}/sitemap.xml\n`
 );
 
 await write(
   'site.webmanifest',
   `${JSON.stringify(
     {
-      name: 'Rohan.Zes',
-      short_name: 'Rohan.Zes',
+      name: 'Rohan',
+      short_name: 'Rohan',
       description: pages.home.description,
       start_url: '/',
       display: 'standalone',

@@ -48,7 +48,7 @@ check('Projects transition has two-second presentation', Date.now() - transition
 
 // Home and keyboard palette.
 await go('');
-check('home title', (await page.title()).includes('Rohan.Zes'));
+check('home title uses Rohan identity', (await page.title()).includes('Rohan'));
 await page.keyboard.press('Meta+K');
 await page.waitForTimeout(250);
 check('palette opens with Cmd K', await page.locator('#palette').evaluate((dialog) => dialog.open));
@@ -69,6 +69,7 @@ check('direct Projects route respects minimum', Date.now() - projectsStarted >= 
 await go('projects/');
 check('Projects direct route loads', (await page.locator('h1').innerText()).includes('Built, shipped'));
 check('all case study routes are linked', (await page.locator('.work-row__title a').count()) === 6);
+check('Projects cards contain no image or media placeholders', (await page.locator('.work-row img, .work-row__media, .work-row__placeholder').count()) === 0);
 await page.goto(`${origin}/projects`, { waitUntil: 'networkidle' });
 check('canonical Projects route without trailing slash loads', (await page.locator('h1').innerText()).includes('Built, shipped'));
 await page.goto(`${origin}/projects/`, { waitUntil: 'networkidle' });
@@ -122,6 +123,14 @@ await page.press('#terminal-input', 'Enter');
 await page.waitForTimeout(200);
 let output = await page.locator('[data-terminal-output]').innerText();
 check('terminal whoami', output.includes('Rohan Kumar'));
+await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'));
+const terminalLight = await page.locator('.terminal').evaluate((terminal) => ({
+  background: getComputedStyle(terminal).backgroundColor,
+  text: getComputedStyle(terminal).color,
+  input: getComputedStyle(terminal.querySelector('input')).color
+}));
+check('terminal is readable in light theme', terminalLight.background === 'rgb(255, 255, 255)' && terminalLight.text === 'rgb(23, 23, 23)' && terminalLight.input === 'rgb(23, 23, 23)');
+await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'));
 await page.fill('#terminal-input', 'cat lurkr');
 await page.press('#terminal-input', 'Enter');
 await page.waitForTimeout(200);
@@ -245,6 +254,16 @@ await page.setViewportSize({ width: 1440, height: 1000 });
 await go('404.html');
 check('404 has one h1', (await page.locator('h1').count()) === 1);
 check('404 is noindex', (await page.locator('meta[name="robots"]').getAttribute('content')).includes('noindex'));
+
+await page.route('**/api/analytics*', (route) => {
+  const action = new URL(route.request().url()).searchParams.get('action');
+  return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(action === 'session' ? { authenticated: true } : { error: 'setup_required' }) });
+});
+await go('analytics/');
+check('analytics page is generated and noindex', (await page.title()).includes('Private analytics') && (await page.locator('meta[name="robots"]').getAttribute('content')).includes('noindex'));
+check('analytics dashboard has no public tracking script', (await page.locator('script[src*="umami"]').count()) === 0);
+check('analytics shows no-data setup state rather than fabricated metrics', (await page.locator('#analytics-status').innerText()).includes('not configured yet') && await page.locator('#analytics-dashboard').isHidden());
+await page.unroute('**/api/analytics*');
 
 const reducedPage = await context.newPage();
 await reducedPage.emulateMedia({ reducedMotion: 'reduce' });

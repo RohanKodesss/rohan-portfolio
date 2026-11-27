@@ -1,7 +1,7 @@
 {
-  "name": "Rohan.Zes",
-  "short_name": "Rohan.Zes",
-  "description": "Rohan.Zes is the portfolio of Rohan Kumar, a developer and creative technologist in India building useful, thoughtful digital products from first sketch to live URL.",
+  "name": "Rohan",
+  "short_name": "Rohan",
+  "description": "Rohan is a developer and creative technologist in India building useful, thoughtful digital products from first sketch to live URL.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",

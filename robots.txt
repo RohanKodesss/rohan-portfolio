@@ -2,5 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /classic/
 Disallow: /docs/
+Disallow: /analytics/
+Disallow: /api/
 
 Sitemap: https://rohan-zes.run-on.dev/sitemap.xml

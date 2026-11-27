@@ -48,8 +48,8 @@ export const sprite = () => `
 export const preloader = () => `
 <div class="preloader" id="preloader" aria-hidden="true">
   <div class="preloader__inner">
-    <div class="preloader__mark">R<span>.</span>Z</div>
-    <p class="preloader__name">Rohan.Zes</p>
+    <div class="preloader__mark">R</div>
+    <p class="preloader__name">Rohan</p>
     <p class="preloader__status" id="preloader-status">Initializing experience</p>
     <div class="preloader__track"><span id="preloader-bar"></span></div>
   </div>
@@ -58,7 +58,7 @@ export const preloader = () => `
 export const header = (active = '', base = '') => `
 <header class="site-header" data-header>
   <div class="site-header__inner">
-    <a class="wordmark" href="${base}index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
+    <a class="wordmark" href="${base}index.html" aria-label="Rohan, home">Rohan</a>
 
     <nav class="site-nav" aria-label="Primary">
       ${nav
@@ -129,12 +129,12 @@ export const footer = (base = '') => `
     </div>
 
     <div class="site-footer__meta">
-      <span>© 2026 Rohan.Zes</span>
+      <span>© 2026 Rohan</span>
       <span>Built by hand. No templates.</span>
       <span>Press <kbd class="kbd">⌘K</kbd> to search</span>
     </div>
 
-    <div class="site-footer__word" aria-hidden="true">Rohan<span>.</span>Zes</div>
+    <div class="site-footer__word" aria-hidden="true">Rohan</div>
   </div>
 </footer>`;
 
@@ -145,7 +145,7 @@ export const overlays = (base = '', active = '') => `
 
 <dialog class="palette" id="palette" aria-labelledby="palette-title">
   <div class="palette__panel">
-    <h2 class="sr-only" id="palette-title">Search Rohan.Zes</h2>
+    <h2 class="sr-only" id="palette-title">Search Rohan</h2>
     <div class="palette__search">
       ${icon('search')}
       <input id="palette-input" type="search" placeholder="Search pages, projects, writing, resources" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="palette-results" aria-autocomplete="list" />
@@ -163,7 +163,7 @@ export const overlays = (base = '', active = '') => `
 <dialog class="menu-dialog" id="menu" aria-labelledby="menu-title">
   <div class="menu-dialog__inner">
     <div class="menu-dialog__top">
-      <a class="wordmark" href="${base}index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
+      <a class="wordmark" href="${base}index.html" aria-label="Rohan, home">Rohan</a>
       <div class="menu-dialog__actions">
         <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
           ${icon('sun', 'theme-toggle__icon theme-toggle__icon--sun')}
@@ -220,12 +220,13 @@ export const layout = ({
   ogImage = '',
   ogImageWidth = 1200,
   ogImageHeight = 630,
-  loader = page === 'home'
+  loader = page === 'home',
+  analyticsPage = false
 }) => {
   const meta = pages[page] || pages.home;
   const pageTitle = title || meta.title;
   const pageDescription = description || meta.description;
-  const fullTitle = pageTitle.includes('Rohan.Zes') ? pageTitle : `${pageTitle} | Rohan.Zes`;
+  const fullTitle = pageTitle.includes('Rohan') ? pageTitle : `${pageTitle} | Rohan`;
   const canonical = `${site.url}/${path}`.replace(/\/+$/, '/');
   const socialImage = ogImage || `${site.url}/assets/img/og.jpg`;
 
@@ -244,7 +245,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <link rel="apple-touch-icon" href="${base}assets/img/apple-touch-icon.png">
 
 <meta property="og:type" content="${ogType}">
-<meta property="og:site_name" content="Rohan.Zes">
+<meta property="og:site_name" content="Rohan">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(pageDescription)}">
 <meta property="og:url" content="${canonical}">
@@ -327,6 +328,7 @@ ${footer(base)}
 ${overlays(base, active)}
 <script src="${base}assets/js/site-data.js" defer></script>
 <script src="${base}assets/js/site.js" defer></script>
+${!analyticsPage && process.env.UMAMI_WEBSITE_ID ? `<script defer src="${esc(process.env.UMAMI_SCRIPT_URL || 'https://cloud.umami.is/script.js')}" data-website-id="${esc(process.env.UMAMI_WEBSITE_ID)}" data-domains="${esc(new URL(site.url).hostname)}" data-exclude-search="true" data-do-not-track="true"></script>` : ''}
 <script>
 window.setTimeout(function () {
   var root = document.documentElement;
@@ -358,20 +360,20 @@ export const projectLinks = (project, base = '', { compact = false } = {}) => {
   const links = [];
   if (project.links?.live) {
     links.push(
-      `<a class="text-link" href="${project.links.live}" target="_blank" rel="noopener noreferrer">Live ${icon(
+      `<a class="text-link" href="${project.links.live}" data-umami-event="project-link" data-umami-event-project="${esc(project.slug)}" data-umami-event-kind="live" target="_blank" rel="noopener noreferrer">Live ${icon(
         'arrow-up-right'
       )}</a>`
     );
   }
   if (project.links?.repo) {
     links.push(
-      `<a class="text-link" href="${project.links.repo}" target="_blank" rel="noopener noreferrer">Source ${icon(
+      `<a class="text-link" href="${project.links.repo}" data-umami-event="project-link" data-umami-event-project="${esc(project.slug)}" data-umami-event-kind="source" target="_blank" rel="noopener noreferrer">Source ${icon(
         'arrow-up-right'
       )}</a>`
     );
   }
   links.push(
-    `<a class="text-link" href="${base}projects/${project.slug}/">Case study ${icon('arrow')}</a>`
+    `<a class="text-link" href="${base}projects/${project.slug}/" data-umami-event="project-open" data-umami-event-project="${esc(project.slug)}">Case study ${icon('arrow')}</a>`
   );
   return `<div class="project-links${compact ? ' project-links--compact' : ''}">${links.join('')}</div>`;
 };
@@ -527,7 +529,6 @@ export const structuredPerson = () => ({
     {
       '@type': 'Person',
       name: site.fullName,
-      alternateName: 'Rohan.Zes',
       url: site.url,
       email: site.email,
       jobTitle: site.role,
@@ -536,7 +537,7 @@ export const structuredPerson = () => ({
     },
     {
       '@type': 'WebSite',
-      name: 'Rohan.Zes',
+      name: 'Rohan',
       url: site.url,
       description: pages.home.description
     }
@@ -551,7 +552,7 @@ export const structuredWork = (project, path) => ({
       name: project.title,
       description: project.summary,
       dateCreated: project.year,
-      creator: { '@type': 'Person', name: site.fullName, alternateName: 'Rohan.Zes' },
+      creator: { '@type': 'Person', name: site.fullName },
       url: `${site.url}/${path}`,
       keywords: project.stack.join(', ')
     },
@@ -575,7 +576,7 @@ export const structuredArticle = (article, path) => ({
       description: article.excerpt,
       datePublished: article.date,
       dateModified: article.date,
-      author: { '@type': 'Person', name: site.fullName, alternateName: 'Rohan.Zes' },
+      author: { '@type': 'Person', name: site.fullName },
       publisher: { '@type': 'Person', name: site.fullName },
       mainEntityOfPage: `${site.url}/${path}`,
       keywords: article.tags.join(', ')

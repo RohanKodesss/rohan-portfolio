@@ -10,11 +10,16 @@ const routes = [
   'journal/small-tools-sharp-edges.html', 'resources.html', 'now.html',
   'contact.html', 'resume.html', '404.html'
 ];
+const pages = process.env.QA_ROUTES ? process.env.QA_ROUTES.split(',') : routes;
 
 const browser = await chromium.launch();
 const page = await browser.newPage();
 const failures = [];
 const errors = [];
+await page.route('**/api/analytics*', (route) => {
+  const action = new URL(route.request().url()).searchParams.get('action');
+  return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(action === 'session' ? { authenticated: true } : { error: 'setup_required' }) });
+});
 page.on('pageerror', (error) => errors.push(error.message));
 page.on('console', (message) => {
   if (message.type() === 'error') errors.push(message.text());
@@ -23,7 +28,7 @@ page.on('console', (message) => {
 for (const theme of ['dark', 'light']) {
   await page.goto(`${origin}/`, { waitUntil: 'domcontentloaded' });
   await page.evaluate((value) => localStorage.setItem('rz-theme', value), theme);
-  for (const route of routes) {
+  for (const route of pages) {
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 });
       const response = await page.goto(`${origin}/${route}`, { waitUntil: 'load' });
@@ -64,7 +69,7 @@ for (const theme of ['dark', 'light']) {
 }
 
 await browser.close();
-console.log(`Checked ${routes.length} routes in both themes at ${widths.length} widths (${routes.length * widths.length * 2} layouts).`);
+console.log(`Checked ${pages.length} target routes in both themes at ${widths.length} widths (${pages.length * widths.length * 2} layouts).`);
 if (failures.length) console.log(failures.join('\n'));
 if (errors.length) console.log(`Browser errors:\n${[...new Set(errors)].join('\n')}`);
 if (failures.length || errors.length) process.exitCode = 1;

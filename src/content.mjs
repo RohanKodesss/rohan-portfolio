@@ -1,8 +1,8 @@
-// Rohan.Zes content source. Everything user-facing lives here or in the page copy
+// Rohan content source. Everything user-facing lives here or in the page copy
 // modules, so a content edit never means hunting through generated HTML.
 
 export const site = {
-  name: 'Rohan.Zes',
+  name: 'Rohan',
   fullName: 'Rohan Kumar',
   role: 'Developer and creative technologist',
   location: 'India',
@@ -42,9 +42,9 @@ export const moreNav = [
 
 export const pages = {
   home: {
-    title: 'Rohan.Zes: developer and creative technologist',
+    title: 'Rohan: developer and creative technologist',
     description:
-      'Rohan.Zes is the portfolio of Rohan Kumar, a developer and creative technologist in India building useful, thoughtful digital products from first sketch to live URL.'
+      'Rohan is a developer and creative technologist in India building useful, thoughtful digital products from first sketch to live URL.'
   },
   about: {
     title: 'About',
@@ -54,7 +54,7 @@ export const pages = {
   work: {
     title: 'Projects',
     description:
-      'Selected projects by Rohan.Zes: Ghost Data, SmartPill, Lurkr, RepoQuest, Inkloom and BillNest, with case studies, real screenshots and source links.'
+      'Selected projects by Rohan: Ghost Data, SmartPill, Lurkr, RepoQuest, Inkloom and BillNest, with case studies and source links.'
   },
   expertise: {
     title: 'Expertise',
@@ -69,7 +69,7 @@ export const pages = {
   lab: {
     title: 'Lab',
     description:
-      'Experiments, prototypes and small utilities from Rohan.Zes, with an honest status on each one.'
+      'Experiments, prototypes and small utilities from Rohan, with an honest status on each one.'
   },
   journal: {
     title: 'Journal',

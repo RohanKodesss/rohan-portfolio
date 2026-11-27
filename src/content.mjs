@@ -114,7 +114,7 @@ export const projects = [
     summary:
       'A deletion-audit pipeline that checks whether personal data is actually gone, not just marked deleted.',
     card:
-      'A 24-hour solo hackathon build that reconstructs identity, reads multi-modal evidence and returns an ordered remediation plan.',
+      'Built solo during a 24-hour hackathon, Ghost Data follows a request through identity resolution, evidence parsing, state reconstruction and rule-based review. It compares workflow claims with records from databases, logs and archived files, then returns a status with evidence-linked findings and ordered remediation and verification steps.',
     tags: ['Python', 'SQLite', 'Rules engine', 'AI-assisted'],
     image: null,
     diagram: 'ghost',
@@ -224,7 +224,7 @@ export const projects = [
     summary:
       'A full-stack health workspace for medications, schedules, adherence and records.',
     card:
-      'A multi-view health workspace with authentication, medication CRUD, adherence, records and an offline fallback.',
+      'SmartPill brings the daily medication routine into one workspace: review today’s doses, record taken or skipped medication, check schedules and adherence, and keep health records nearby. I contributed to the interface in a team build, including its medication flows and offline fallback for previously available data.',
     tags: ['React 19', 'Express', 'MongoDB', 'JWT'],
     image: {
       src: 'assets/img/projects/smartpill.jpg',
@@ -337,7 +337,7 @@ export const projects = [
     summary:
       'One scan for URL phishing, SSL, breach exposure and browser version.',
     card:
-      'Four checks, one score and a privacy-first in-memory history. Built for people who would otherwise skip the check.',
+      'Lurkr combines URL pattern checks, TLS certificate inspection, an email breach lookup and a browser-version check in one scan. Each module can fail independently, and the result explains the reason behind its fixed 0–100 score. Recent scans stay in a capped in-memory list by default rather than becoming a permanent account history.',
     tags: ['Python', 'Flask', 'JavaScript', 'Security'],
     image: {
       src: 'assets/img/projects/lurkr.jpg',
@@ -447,7 +447,7 @@ export const projects = [
     summary:
       'A public GitHub repository, explored as a short text adventure.',
     card:
-      'Folders become rooms, dependencies become keys, issues become monsters. The code decides the facts; the model only narrates.',
+      'RepoQuest reads a public repository’s tree, README, dependencies and issues, then turns those facts into rooms, keys, challenges and a short quiz. The map is built deterministically from repository data; optional Gemini narration adds atmosphere but is checked against real paths, with template text available when AI is unavailable.',
     tags: ['Python', 'Flask', 'Gemini', 'JavaScript'],
     image: {
       src: 'assets/img/projects/repoquest.jpg',
@@ -557,7 +557,7 @@ export const projects = [
     summary:
       'Specialised models for logo construction, with the platform built before generation goes live.',
     card:
-      'A logo system built on constraints, typography and symbol construction. The platform runs today; generation is honestly marked as not live.',
+      'Inkloom is an early-access platform for a more structured approach to logo creation, centered on brand constraints, typography and symbol construction. The application, accounts, access codes, credit ledger and operations tooling are in place; logo generation remains disabled and is clearly marked as not live.',
     tags: ['TypeScript', 'React Router', 'Postgres', 'Cloudflare'],
     image: {
       src: 'assets/img/projects/inkloom.jpg',
@@ -666,7 +666,7 @@ export const projects = [
     summary:
       'A small bill management system for creating bills, tracking dues and seeing what is left.',
     card:
-      'A Flask and SQLite bill dashboard with payment status, outstanding totals and search.',
+      'BillNest keeps bill details, customer and item information, payment status and outstanding dues in a small Flask and SQLite dashboard. Paid and unpaid states are explicit, the outstanding total is derived from unpaid bills, and the list can be searched by customer or item. It is a public source project without a hosted demo or multi-user access.',
     tags: ['Python', 'Flask', 'SQLite', 'Bootstrap'],
     image: null,
     diagram: 'billnest',

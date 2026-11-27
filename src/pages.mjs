@@ -465,6 +465,7 @@ ${pageHero({
             </div>
             <h2 class="work-row__title"><a href="${base}projects/${project.slug}/" data-umami-event="project-open" data-umami-event-project="${esc(project.slug)}">${esc(project.title)}</a></h2>
             <p class="work-row__summary">${esc(project.summary)}</p>
+            <p class="work-row__detail">${esc(project.card)}</p>
             ${tagList(project.tags)}
             <div class="work-row__actions">
               <a class="text-link" href="${base}projects/${project.slug}/" data-umami-event="project-open" data-umami-event-project="${esc(project.slug)}">Case study ${icon('arrow')}</a>
@@ -1471,6 +1472,7 @@ export const caseStudyPage = (project) => {
         <p class="case__summary">${esc(project.summary)}</p>
         <div class="case__links">${linkRow}</div>
       </div>
+      <p class="case__detail">${esc(project.card)}</p>
     </header>
 
     <dl class="case__meta">

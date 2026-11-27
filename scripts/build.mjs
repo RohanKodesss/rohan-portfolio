@@ -110,6 +110,7 @@ const siteData = {
     status: project.status,
     role: project.role,
     summary: project.summary,
+    card: project.card,
     tags: project.tags,
     stack: project.stack,
     links: project.links || {}

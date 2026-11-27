@@ -70,6 +70,7 @@ await go('projects/');
 check('Projects direct route loads', (await page.locator('h1').innerText()).includes('Built, shipped'));
 check('all case study routes are linked', (await page.locator('.work-row__title a').count()) === 6);
 check('Projects cards contain no image or media placeholders', (await page.locator('.work-row img, .work-row__media, .work-row__placeholder').count()) === 0);
+check('Projects cards show the expanded project writeups', (await page.locator('.work-row__detail').count()) === 6 && (await page.locator('.work-row__detail').first().innerText()).length > 120);
 await page.goto(`${origin}/projects`, { waitUntil: 'networkidle' });
 check('canonical Projects route without trailing slash loads', (await page.locator('h1').innerText()).includes('Built, shipped'));
 await page.goto(`${origin}/projects/`, { waitUntil: 'networkidle' });
@@ -91,6 +92,7 @@ await page.click('[data-quickview="ghost-data"]');
 await page.waitForTimeout(250);
 check('quick view opens', await page.locator('#quickview').evaluate((dialog) => dialog.open));
 check('quick view has title', (await page.locator('#quickview-title').innerText()).includes('Ghost Data'));
+check('quick view explains the project beyond its summary', (await page.locator('.quickview__detail').innerText()).length > 120);
 await page.click('[data-close-quickview]');
 await page.waitForTimeout(150);
 check('quick view closes', !(await page.locator('#quickview').evaluate((dialog) => dialog.open)));
@@ -98,6 +100,7 @@ check('quick view closes', !(await page.locator('#quickview').evaluate((dialog) 
 for (const slug of ['ghost-data', 'smartpill', 'lurkr', 'repoquest', 'inkloom', 'billnest']) {
   const response = await page.goto(`${origin}/projects/${slug}/`, { waitUntil: 'networkidle' });
   check(`${slug} direct route loads`, Boolean(response && response.ok()) && (await page.locator('h1').count()) === 1);
+  check(`${slug} case study opens with a detailed introduction`, (await page.locator('.case__detail').innerText()).length > 120);
 }
 await page.goto(`${origin}/projects/ghost-data/`, { waitUntil: 'networkidle' });
 await page.reload({ waitUntil: 'networkidle' });

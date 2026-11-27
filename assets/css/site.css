@@ -2184,6 +2184,14 @@ html[data-theme="light"] .site-footer__word span { color: #9a9892; }
   color: var(--grey);
 }
 
+.work-row__detail {
+  margin-top: 14px;
+  max-width: 72ch;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--silver);
+}
+
 .work-row .tag-list {
   margin-top: 18px;
 }
@@ -3553,6 +3561,14 @@ html[data-theme="light"] .site-footer__word span { color: #9a9892; }
   color: var(--silver);
 }
 
+.case__detail {
+  max-width: 72ch;
+  margin-top: 20px;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--grey);
+}
+
 .case__links {
   display: flex;
   flex-wrap: wrap;
@@ -4381,6 +4397,14 @@ dialog[open] {
   font-size: 14px;
   line-height: 1.65;
   color: var(--silver);
+}
+
+.quickview__detail {
+  margin-top: 12px;
+  max-width: 68ch;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--grey);
 }
 
 .quickview__content .tag-list {

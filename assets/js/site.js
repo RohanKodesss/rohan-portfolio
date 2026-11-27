@@ -609,6 +609,9 @@
         '<p class="quickview__summary">' +
         escapeHtml(project.summary) +
         '</p>' +
+        '<p class="quickview__detail">' +
+        escapeHtml(project.card || '') +
+        '</p>' +
         '<ul class="tag-list">' +
         project.tags
           .map(function (tag) {

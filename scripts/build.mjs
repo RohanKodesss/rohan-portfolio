@@ -31,12 +31,27 @@ const write = async (path, contents) => {
   console.log(`  ${path.padEnd(34)} ${(size / 1024).toFixed(1)} kB`);
 };
 
+const redirectPage = (destination, label) => `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${label} moved | Rohan.Zes</title>
+<meta name="description" content="${label} has moved to the Projects section.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${site.url}${destination}">
+<meta property="og:image" content="${site.url}/assets/img/og.jpg">
+<meta http-equiv="refresh" content="0;url=${destination}">
+</head>
+<body><main><h1>${label} moved</h1><p><a href="${destination}">Continue to ${label}</a></p></main></body>
+</html>`;
+
 console.log('\nRohan.Zes static build\n');
 
 const rootPages = [
   ['index.html', homePage()],
   ['about.html', aboutPage()],
-  ['work.html', workPage()],
+  ['work.html', redirectPage('/projects/', 'Projects')],
   ['expertise.html', expertisePage()],
   ['journey.html', journeyPage()],
   ['lab.html', labPage()],
@@ -53,7 +68,15 @@ for (const [path, html] of rootPages) {
 }
 
 for (const project of projects) {
-  await write(`work/${project.slug}.html`, caseStudyPage(project));
+  await write(`work/${project.slug}.html`, redirectPage(`/projects/${project.slug}/`, `${project.title} case study`));
+}
+
+// Publish the Projects experience at /projects/ while retaining the existing
+// work.html and work/<slug>.html files as compatible legacy entry points.
+await write('projects/index.html', workPage());
+
+for (const project of projects) {
+  await write(`projects/${project.slug}/index.html`, caseStudyPage(project));
 }
 
 for (const article of articles) {
@@ -62,7 +85,7 @@ for (const article of articles) {
 
 const pageIndex = [
   { title: 'Home', meta: 'Rohan.Zes', href: 'index.html' },
-  { title: 'Work', meta: `${projects.length} case studies`, href: 'work.html' },
+  { title: 'Projects', meta: `${projects.length} case studies`, href: 'projects/' },
   { title: 'About', meta: 'The short version', href: 'about.html' },
   { title: 'Expertise', meta: 'Tools and judgment', href: 'expertise.html' },
   { title: 'Journey', meta: 'A build record', href: 'journey.html' },
@@ -133,7 +156,7 @@ await write(
 
 const sitemapPaths = [
   { path: '', priority: '1.0' },
-  { path: 'work.html', priority: '0.9' },
+  { path: 'projects/', priority: '0.9' },
   { path: 'about.html', priority: '0.8' },
   { path: 'expertise.html', priority: '0.7' },
   { path: 'journey.html', priority: '0.7' },
@@ -142,12 +165,11 @@ const sitemapPaths = [
   { path: 'resources.html', priority: '0.6' },
   { path: 'now.html', priority: '0.6' },
   { path: 'contact.html', priority: '0.8' },
-  { path: 'resume.html', priority: '0.5' },
-  ...projects.map((project) => ({ path: `work/${project.slug}.html`, priority: '0.8' })),
+  ...projects.map((project) => ({ path: `projects/${project.slug}/`, priority: '0.8' })),
   ...articles.map((article) => ({ path: `journal/${article.slug}.html`, priority: '0.6' }))
 ];
 
-const lastmod = '2026-11-27';
+const lastmod = new Date().toISOString().slice(0, 10);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapPaths
@@ -191,4 +213,4 @@ await write(
   )}\n`
 );
 
-console.log(`\n  ${rootPages.length + projects.length + articles.length} HTML pages, sitemap and client data written.\n`);
+console.log(`\n  ${rootPages.length + projects.length * 2 + articles.length + 1} HTML pages, sitemap and client data written.\n`);

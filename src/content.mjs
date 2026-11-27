@@ -7,7 +7,7 @@ export const site = {
   role: 'Developer and creative technologist',
   location: 'India',
   email: 'devrohanzes@gmail.com',
-  url: 'https://rohan-portfolio.vercel.app',
+  url: 'https://rohan-zes.run-on.dev',
   statement: 'Building ideas into experiences.',
   intro:
     'I am Rohan, a developer and creative technologist in India. I build useful, thoughtful digital products, from the first sketch to the live URL.',
@@ -25,7 +25,7 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'Work', href: 'work.html', key: 'work' },
+  { label: 'Projects', href: 'projects/', key: 'work' },
   { label: 'About', href: 'about.html', key: 'about' },
   { label: 'Expertise', href: 'expertise.html', key: 'expertise' },
   { label: 'Journey', href: 'journey.html', key: 'journey' },
@@ -52,7 +52,7 @@ export const pages = {
       'Who Rohan is, how he works, what he is learning, and the kind of products he wants to build next.'
   },
   work: {
-    title: 'Work',
+    title: 'Projects',
     description:
       'Selected projects by Rohan.Zes: Ghost Data, SmartPill, Lurkr, RepoQuest, Inkloom and BillNest, with case studies, real screenshots and source links.'
   },
@@ -814,7 +814,7 @@ export const journey = [
     role: 'Lead architect, 24-hour solo hackathon',
     body:
       'Designed a 9-stage deletion-audit pipeline for HackerRank Orchestrate. The build processed 518 requests, reconstructed identity across systems and returned ordered remediation steps.',
-    link: { label: 'Read the case study', href: 'work/ghost-data.html' },
+    link: { label: 'Read the case study', href: 'projects/ghost-data/' },
     tags: ['Python', 'SQLite', 'Rules engine']
   },
   {
@@ -825,7 +825,7 @@ export const journey = [
     role: 'Contributor, interface',
     body:
       'Worked on the interface of a full-stack health workspace with medications, schedules, adherence, records and an offline fallback.',
-    link: { label: 'Read the case study', href: 'work/smartpill.html' },
+    link: { label: 'Read the case study', href: 'projects/smartpill/' },
     tags: ['React', 'Express', 'MongoDB']
   },
   {
@@ -836,7 +836,7 @@ export const journey = [
     role: 'Solo builder',
     body:
       'Built a four-check security scanner with a plain-language score and a privacy-first in-memory history. Live and public.',
-    link: { label: 'Read the case study', href: 'work/lurkr.html' },
+    link: { label: 'Read the case study', href: 'projects/lurkr/' },
     tags: ['Python', 'Flask', 'Security']
   },
   {
@@ -847,7 +847,7 @@ export const journey = [
     role: 'Solo builder',
     body:
       'Turned public GitHub repositories into short, playable onboarding adventures. The map is deterministic; the model only narrates.',
-    link: { label: 'Read the case study', href: 'work/repoquest.html' },
+    link: { label: 'Read the case study', href: 'projects/repoquest/' },
     tags: ['Python', 'Gemini', 'GitHub API']
   },
   {
@@ -858,7 +858,7 @@ export const journey = [
     role: 'Solo builder',
     body:
       'Built a small bill management system with Flask, SQLite and a dashboard for dues, status and search.',
-    link: { label: 'Read the case study', href: 'work/billnest.html' },
+    link: { label: 'Read the case study', href: 'projects/billnest/' },
     tags: ['Flask', 'SQLite']
   },
   {
@@ -869,7 +869,7 @@ export const journey = [
     role: 'Founder and solo builder',
     body:
       'Built the platform for specialised logo models: accounts, credits, access codes, operations and restore-tested backups. Generation is not live yet.',
-    link: { label: 'Read the case study', href: 'work/inkloom.html' },
+    link: { label: 'Read the case study', href: 'projects/inkloom/' },
     tags: ['TypeScript', 'Postgres', 'Cloudflare']
   },
   {
@@ -904,7 +904,7 @@ export const lab = [
     category: 'AI and data',
     year: '2026',
     body: 'A 24-hour deletion-audit pipeline. 518 cases, 9 stages, one deterministic output contract.',
-    href: 'work/ghost-data.html',
+    href: 'projects/ghost-data/',
     tags: ['Python', 'SQLite']
   },
   {
@@ -925,7 +925,7 @@ export const lab = [
     category: 'AI and data',
     year: '2026',
     body: 'A GitHub repository as a text adventure. Deterministic map, optional narration, validated names.',
-    href: 'work/repoquest.html',
+    href: 'projects/repoquest/',
     tags: ['Python', 'Gemini']
   },
   {
@@ -935,7 +935,7 @@ export const lab = [
     category: 'Security',
     year: '2026',
     body: 'Four security checks behind one form, with a score you can inspect and a RAM-only history.',
-    href: 'work/lurkr.html',
+    href: 'projects/lurkr/',
     tags: ['Flask', 'Security']
   },
   {
@@ -945,7 +945,7 @@ export const lab = [
     category: 'Health',
     year: '2026',
     body: 'A multi-view medication and health workspace with auth and an offline fallback.',
-    href: 'work/smartpill.html',
+    href: 'projects/smartpill/',
     tags: ['React', 'Express']
   },
   {
@@ -955,7 +955,7 @@ export const lab = [
     category: 'AI and data',
     year: '2026',
     body: 'Specialised logo models. The platform is live; generation is not.',
-    href: 'work/inkloom.html',
+    href: 'projects/inkloom/',
     tags: ['TypeScript', 'Postgres']
   },
   {
@@ -965,7 +965,7 @@ export const lab = [
     category: 'Tools',
     year: '2026',
     body: 'A Flask and SQLite bill dashboard. The next version needs a real database and accounts.',
-    href: 'work/billnest.html',
+    href: 'projects/billnest/',
     tags: ['Flask', 'SQLite']
   },
   {

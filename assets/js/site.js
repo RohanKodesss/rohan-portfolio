@@ -40,6 +40,37 @@
     };
   };
 
+  /* ---------- Theme ---------- */
+  (function theme() {
+    var buttons = $$('[data-theme-toggle]');
+    if (!buttons.length) return;
+
+    var paint = function (value) {
+      var themeName = value === 'light' ? 'light' : 'dark';
+      root.setAttribute('data-theme', themeName);
+      root.style.colorScheme = themeName;
+      var meta = $('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', themeName === 'light' ? '#f5f4f0' : '#000000');
+      buttons.forEach(function (button) {
+        var label = themeName === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+        button.setAttribute('aria-label', label);
+        button.setAttribute('title', label);
+        button.setAttribute('aria-pressed', themeName === 'light' ? 'true' : 'false');
+      });
+    };
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        paint(next);
+        try {
+          localStorage.setItem('rz-theme', next);
+        } catch (error) {}
+      });
+    });
+    paint(root.getAttribute('data-theme'));
+  })();
+
   /* ---------- Preloader ---------- */
   (function preloader() {
     var el = $('#preloader');
@@ -55,7 +86,7 @@
       return;
     }
 
-    if (seen || reduced) {
+    if (seen || reduced || body.getAttribute('data-page') !== 'home') {
       root.classList.add('rz-ready');
       el.remove();
       return;
@@ -64,26 +95,15 @@
     body.classList.add('is-locked');
     var status = $('#preloader-status');
     var bar = $('#preloader-bar');
-    var steps = [
-      [18, 'Initializing experience'],
-      [46, 'Loading type'],
-      [74, 'Preparing the index'],
-      [100, 'Ready']
-    ];
-    var index = 0;
-
-    var tick = function () {
-      if (index >= steps.length) return;
-      var step = steps[index];
-      if (status) status.textContent = step[1];
-      if (bar) bar.style.width = step[0] + '%';
-      index += 1;
-      if (index < steps.length) setTimeout(tick, 220 + Math.random() * 120);
-    };
-
-    tick();
-
-    setTimeout(function () {
+    if (status) status.textContent = 'Preparing interface';
+    var finished = false;
+    var fallback = window.setTimeout(finish, 1800);
+    function finish() {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(fallback);
+      if (status) status.textContent = 'Experience ready';
+      if (bar) bar.style.width = '100%';
       root.classList.add('rz-ready');
       body.classList.remove('is-locked');
       try {
@@ -91,8 +111,14 @@
       } catch (error) {}
       setTimeout(function () {
         if (el.parentNode) el.remove();
-      }, 700);
-    }, 1050);
+      }, 650);
+    }
+
+    if (doc.readyState === 'complete') {
+      finish();
+    } else {
+      window.addEventListener('load', finish, { once: true });
+    }
   })();
 
   /* ---------- Header and scroll progress ---------- */
@@ -625,6 +651,9 @@
     var count = $('[data-work-count]');
     var empty = $('[data-work-empty]');
     var reset = $('[data-reset-work]');
+    var sort = $('[data-work-sort]');
+    var clear = $('[data-work-clear]');
+    var originalOrder = rows.slice();
     var activeFilter = 'all';
 
     var apply = function () {
@@ -643,7 +672,32 @@
 
       if (count) count.textContent = String(visible);
       if (empty) empty.hidden = visible !== 0;
+      if (clear) clear.hidden = !(search && search.value);
     };
+
+    if (sort) {
+      sort.addEventListener('change', function () {
+        var mode = sort.value;
+        var sorted = originalOrder.slice().sort(function (a, b) {
+          if (mode === 'title') return (a.getAttribute('data-title') || '').localeCompare(b.getAttribute('data-title') || '');
+          if (mode === 'newest') {
+            var yearDifference = Number(b.getAttribute('data-year')) - Number(a.getAttribute('data-year'));
+            if (yearDifference) return yearDifference;
+          }
+          var featuredDifference = Number(b.getAttribute('data-featured') === 'true') - Number(a.getAttribute('data-featured') === 'true');
+          return featuredDifference || Number(a.getAttribute('data-order')) - Number(b.getAttribute('data-order'));
+        });
+        sorted.forEach(function (row) { list.appendChild(row); });
+      });
+    }
+
+    if (clear && search) {
+      clear.addEventListener('click', function () {
+        search.value = '';
+        apply();
+        search.focus();
+      });
+    }
 
     buttons.forEach(function (button) {
       button.addEventListener('click', function () {
@@ -738,6 +792,8 @@
           'Available commands:',
           '  whoami          who this is',
           '  work            list projects',
+          '  skills          tools and capabilities',
+          '  experience      development journey',
           '  cat <slug>      project details',
           '  open <slug>     open a case study',
           '  stack           tools in use',
@@ -767,10 +823,16 @@
       projects: function () {
         commands.work();
       },
+      skills: function () {
+        commands.stack();
+      },
+      experience: function () {
+        window.location.href = withBase('journey.html');
+      },
       ls: function () {
         printLines([
           'home          index.html',
-          'work          work.html',
+          'projects      projects/',
           'about         about.html',
           'expertise     expertise.html',
           'journey       journey.html',
@@ -883,7 +945,7 @@
           return;
         }
         print('Opening ' + target.title + '...');
-        window.location.href = withBase('work/' + target.slug + '.html');
+        window.location.href = withBase('projects/' + target.slug + '/');
         return;
       }
 

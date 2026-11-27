@@ -26,6 +26,7 @@ import {
   articleCard,
   pageHero,
   relatedProjects,
+  projectPager,
   structuredPerson,
   structuredWork,
   structuredArticle
@@ -88,9 +89,9 @@ const featureCard = (project, index, base = '') => `
       <p class="feature__meta">${esc(project.category)} <span aria-hidden="true">·</span> ${esc(
   project.year
 )} <span aria-hidden="true">·</span> ${esc(project.status)}</p>
-      <h3 class="feature__title"><a href="${base}work/${project.slug}.html">${esc(project.title)}</a></h3>
+      <h3 class="feature__title"><a href="${base}projects/${project.slug}/">${esc(project.title)}</a></h3>
     </div>
-    <a class="feature__arrow" href="${base}work/${project.slug}.html" aria-label="Read the ${esc(
+    <a class="feature__arrow" href="${base}projects/${project.slug}/" aria-label="Read the ${esc(
   project.title
 )} case study">${icon('arrow-up-right')}</a>
   </div>
@@ -198,7 +199,7 @@ ${capabilityStrip()}
     </div>
 
     <div class="section-foot">
-      <a class="btn btn--ghost" href="work.html">All work ${icon('arrow')}</a>
+      <a class="btn btn--ghost" href="projects/">All work ${icon('arrow')}</a>
       <p class="section-foot__note">${projects.length} projects documented, including the ones that are not live.</p>
     </div>
   </div>
@@ -257,7 +258,7 @@ ${capabilityStrip()}
       ${projects
         .map(
           (project, index) => `
-        <a class="index-row" href="work/${project.slug}.html" role="row" data-reveal>
+        <a class="index-row" href="projects/${project.slug}/" role="row" data-reveal>
           <span class="index-row__num" role="cell">0${index + 1}</span>
           <span class="index-row__title" role="cell">${esc(project.title)}</span>
           <span class="index-row__cat" role="cell">${esc(project.category)}</span>
@@ -425,7 +426,7 @@ ${contactBand(base)}
 };
 
 export const workPage = () => {
-  const base = '';
+  const base = '../';
   const categories = ['All', ...new Set(projects.map((project) => project.category))];
 
   const content = `
@@ -451,10 +452,21 @@ ${pageHero({
           )
           .join('')}
       </div>
-      <div class="work-search">
-        ${icon('search')}
-        <label class="sr-only" for="work-search">Search projects</label>
-        <input id="work-search" type="search" placeholder="Search projects, stacks, problems" data-work-search autocomplete="off">
+      <div class="work-tools">
+        <div class="work-search">
+          ${icon('search')}
+          <label class="sr-only" for="work-search">Search projects</label>
+          <input id="work-search" type="search" placeholder="Search projects, stacks, problems" data-work-search autocomplete="off">
+          <button class="work-search__clear" type="button" data-work-clear aria-label="Clear project search" hidden>Clear</button>
+        </div>
+        <div class="work-sort">
+          <label class="sr-only" for="work-sort">Sort projects</label>
+          <select id="work-sort" data-work-sort>
+            <option value="featured">Featured first</option>
+            <option value="newest">Year, newest</option>
+            <option value="title">A to Z</option>
+          </select>
+        </div>
       </div>
     </div>
 
@@ -479,11 +491,13 @@ ${pageHero({
           return `
         <article class="work-row" data-project data-category="${esc(project.category)}" data-search="${esc(
             search
-          )}" data-reveal>
+          )}" data-title="${esc(project.title)}" data-year="${esc(project.year)}" data-order="${project.order}" data-featured="${
+            project.featured ? 'true' : 'false'
+          }" data-reveal>
           <div class="work-row__media">
             ${
               project.image
-                ? `<img src="${project.image.src}" alt="${esc(project.image.alt)}" width="1440" height="1000" loading="lazy" decoding="async">`
+                ? `<img src="${base}${project.image.src}" alt="${esc(project.image.alt)}" width="1440" height="1000" loading="lazy" decoding="async">`
                 : `<div class="work-row__placeholder">${
                     project.diagram === 'ghost'
                       ? '<span>9 stages</span><strong>518</strong><span>cases audited</span>'
@@ -498,11 +512,11 @@ ${pageHero({
               <span>${esc(project.year)}</span>
               <span class="work-row__status">${esc(project.status)}</span>
             </div>
-            <h2 class="work-row__title"><a href="work/${project.slug}.html">${esc(project.title)}</a></h2>
+            <h2 class="work-row__title"><a href="${base}projects/${project.slug}/">${esc(project.title)}</a></h2>
             <p class="work-row__summary">${esc(project.summary)}</p>
             ${tagList(project.tags)}
             <div class="work-row__actions">
-              <a class="text-link" href="work/${project.slug}.html">Case study ${icon('arrow')}</a>
+              <a class="text-link" href="${base}projects/${project.slug}/">Case study ${icon('arrow')}</a>
               ${
                 project.links?.live
                   ? `<a class="text-link" href="${project.links.live}" target="_blank" rel="noopener noreferrer">Live ${icon(
@@ -535,20 +549,31 @@ ${contactBand(base)}
     page: 'work',
     active: 'work',
     base,
-    path: 'work.html',
+    path: 'projects/',
     bodyClass: 'page-work',
     content,
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: 'Work by Rohan.Zes',
-      description: pages.work.description,
-      url: `${site.url}/work.html`,
-      hasPart: projects.map((project) => ({
-        '@type': 'CreativeWork',
-        name: project.title,
-        url: `${site.url}/work/${project.slug}.html`
-      }))
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          name: 'Projects by Rohan.Zes',
+          description: pages.work.description,
+          url: `${site.url}/projects/`,
+          hasPart: projects.map((project) => ({
+            '@type': 'CreativeWork',
+            name: project.title,
+            url: `${site.url}/projects/${project.slug}/`
+          }))
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+            { '@type': 'ListItem', position: 2, name: 'Projects', item: `${site.url}/projects/` }
+          ]
+        }
+      ]
     }
   });
 };
@@ -1089,7 +1114,7 @@ export const notFoundPage = () => {
     <p class="notfound__body">The link may be old, mistyped or never published. The work is still where you left it.</p>
     <div class="notfound__actions">
       <a class="btn btn--primary" href="index.html">Back home ${icon('arrow')}</a>
-      <a class="btn btn--ghost" href="work.html">See the work</a>
+      <a class="btn btn--ghost" href="projects/">See the work</a>
       <button class="btn btn--ghost" type="button" data-open-palette>Search the site ${icon('search')}</button>
     </div>
     <div class="notfound__links">
@@ -1155,7 +1180,7 @@ export const resumePage = () => {
             <p>${esc(project.summary)}</p>
             <p class="resume-job__tags">${project.stack.map((item) => esc(item)).join(' · ')}</p>
             <p class="resume-job__links">
-              <a href="${base}work/${project.slug}.html">Case study</a>
+              <a href="${base}projects/${project.slug}/">Case study</a>
               ${project.links?.live ? ` · <a href="${project.links.live}" target="_blank" rel="noopener noreferrer">Live</a>` : ''}
               ${project.links?.repo ? ` · <a href="${project.links.repo}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}
             </p>
@@ -1303,8 +1328,8 @@ export const articlePage = (article) => {
 };
 
 export const caseStudyPage = (project) => {
-  const base = '../';
-  const path = `work/${project.slug}.html`;
+  const base = '../../';
+  const path = `projects/${project.slug}/`;
   const meta = [
     ['Role', project.role],
     ['Year', project.year],
@@ -1435,7 +1460,7 @@ export const caseStudyPage = (project) => {
     <nav class="breadcrumb case__crumb" aria-label="Breadcrumb">
       <a href="${base}index.html">Home</a>
       <span aria-hidden="true">/</span>
-      <a href="${base}work.html">Work</a>
+      <a href="${base}projects/">Projects</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">${esc(project.title)}</span>
     </nav>
@@ -1500,13 +1525,15 @@ export const caseStudyPage = (project) => {
           <p>${esc(project.summary)}</p>
           <div class="case__end-actions">
             <a class="btn btn--primary" href="${base}contact.html">Talk about this work ${icon('arrow')}</a>
-            <a class="btn btn--ghost" href="${base}work.html">All work</a>
+            <a class="btn btn--ghost" href="${base}projects/">All projects</a>
           </div>
         </div>
       </div>
     </div>
   </div>
 </article>
+
+${projectPager(project, base)}
 
 ${relatedProjects(project.slug, base)}
 `;
@@ -1521,6 +1548,9 @@ ${relatedProjects(project.slug, base)}
     ogType: 'article',
     title: `${project.title} case study`,
     description: project.summary,
+    ogImage: project.image ? `${site.url}/${project.image.src}` : '',
+    ogImageWidth: project.image ? 1440 : 1200,
+    ogImageHeight: project.image ? 1000 : 630,
     structuredData: structuredWork(project, path)
   });
 };

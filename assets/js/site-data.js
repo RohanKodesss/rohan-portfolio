@@ -7,9 +7,9 @@ window.RZ_DATA = {
       "href": "index.html"
     },
     {
-      "title": "Work",
+      "title": "Projects",
       "meta": "6 case studies",
-      "href": "work.html"
+      "href": "projects/"
     },
     {
       "title": "About",
@@ -564,7 +564,7 @@ window.RZ_DATA = {
       "status": "Completed",
       "category": "AI and data",
       "year": "2026",
-      "href": "work/ghost-data.html",
+      "href": "projects/ghost-data/",
       "external": false
     },
     {
@@ -582,7 +582,7 @@ window.RZ_DATA = {
       "status": "Live",
       "category": "AI and data",
       "year": "2026",
-      "href": "work/repoquest.html",
+      "href": "projects/repoquest/",
       "external": false
     },
     {
@@ -591,7 +591,7 @@ window.RZ_DATA = {
       "status": "Live",
       "category": "Security",
       "year": "2026",
-      "href": "work/lurkr.html",
+      "href": "projects/lurkr/",
       "external": false
     },
     {
@@ -600,7 +600,7 @@ window.RZ_DATA = {
       "status": "Team build",
       "category": "Health",
       "year": "2026",
-      "href": "work/smartpill.html",
+      "href": "projects/smartpill/",
       "external": false
     },
     {
@@ -609,7 +609,7 @@ window.RZ_DATA = {
       "status": "Early access",
       "category": "AI and data",
       "year": "2026",
-      "href": "work/inkloom.html",
+      "href": "projects/inkloom/",
       "external": false
     },
     {
@@ -618,7 +618,7 @@ window.RZ_DATA = {
       "status": "Source only",
       "category": "Tools",
       "year": "2026",
-      "href": "work/billnest.html",
+      "href": "projects/billnest/",
       "external": false
     },
     {

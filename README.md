@@ -10,9 +10,9 @@ that carries the large `Rohan.Zes` wordmark.
 
 ## Pages
 
-- `/` home, `/work.html`, `/about.html`, `/expertise.html`, `/journey.html`, `/lab.html`,
+- `/` home, `/projects/`, `/about.html`, `/expertise.html`, `/journey.html`, `/lab.html`,
   `/journal.html`, `/resources.html`, `/now.html`, `/contact.html`, `/resume.html`, `/404.html`
-- Six case studies under `/work/`: Ghost Data, SmartPill, Lurkr, RepoQuest, Inkloom and BillNest
+- Six case studies under `/projects/<slug>/`: Ghost Data, SmartPill, Lurkr, RepoQuest, Inkloom and BillNest
 - Three articles under `/journal/`
 
 ## Stack
@@ -44,8 +44,9 @@ that carries the large `Rohan.Zes` wordmark.
 node scripts/build.mjs
 ```
 
-The build writes all HTML pages, `assets/js/site-data.js`, `sitemap.xml`, `robots.txt` and
-`site.webmanifest` to the repository root. It prints each file and its size.
+The build writes all HTML pages, `/projects/` and `/projects/<slug>/` static routes,
+`assets/js/site-data.js`, `sitemap.xml`, `robots.txt` and `site.webmanifest`. The old `/work.html`
+and `/work/<slug>.html` paths remain as redirects for existing links.
 
 To preview the built site:
 
@@ -71,13 +72,15 @@ Start the preview server first, then run:
 node scripts/qa-functional.mjs
 node scripts/qa-a11y.mjs
 node scripts/qa-structure.mjs
+node scripts/qa-responsive.mjs
 node scripts/qa-shots.mjs
 ```
 
-- `qa-functional.mjs` checks the command palette, search and filters, quick view, terminal, contact
-  validation, copy actions, back to top, mobile menu and 404 metadata.
+- `qa-functional.mjs` checks the command palette, project search, filters and sorting, quick view,
+  terminal, theme persistence, contact validation, copy actions, back to top, mobile menu and 404 metadata.
 - `qa-a11y.mjs` runs axe-core WCAG 2.0/2.1 A and AA rules across the main pages. It downloads
-  axe-core from jsDelivr.
+  axe-core from jsDelivr, testing both themes.
+- `qa-responsive.mjs` checks all public routes at widths from 320 to 1920 pixels for horizontal overflow.
 - `qa-shots.mjs` captures full-page screenshots at 1440, 768 and 390 pixels into `.shots/qa/`.
 
 The QA scripts require Playwright to be available to Node. They are not part of the production

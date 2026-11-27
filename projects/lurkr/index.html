@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en" data-base="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lurkr case study | Rohan.Zes</title>
+<meta name="description" content="One scan for URL phishing, SSL, breach exposure and browser version.">
+<meta name="author" content="Rohan Kumar">
+<meta name="theme-color" content="#000000" id="theme-color">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://rohan-zes.run-on.dev/projects/lurkr/">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/img/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Rohan.Zes">
+<meta property="og:title" content="Lurkr case study | Rohan.Zes">
+<meta property="og:description" content="One scan for URL phishing, SSL, breach exposure and browser version.">
+<meta property="og:url" content="https://rohan-zes.run-on.dev/projects/lurkr/">
+<meta property="og:image" content="https://rohan-zes.run-on.dev/assets/img/projects/lurkr.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="1000">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lurkr case study | Rohan.Zes">
+<meta name="twitter:description" content="One scan for URL phishing, SSL, breach exposure and browser version.">
+<meta name="twitter:image" content="https://rohan-zes.run-on.dev/assets/img/projects/lurkr.jpg">
+
+<link rel="preload" href="../../assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CreativeWork","name":"Lurkr","description":"One scan for URL phishing, SSL, breach exposure and browser version.","dateCreated":"2026","creator":{"@type":"Person","name":"Rohan Kumar","alternateName":"Rohan.Zes"},"url":"https://rohan-zes.run-on.dev/projects/lurkr/","keywords":"Python, Flask, JavaScript, XposedOrNot API, SQLite, Vercel"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://rohan-zes.run-on.dev/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://rohan-zes.run-on.dev/projects/"},{"@type":"ListItem","position":3,"name":"Lurkr","item":"https://rohan-zes.run-on.dev/projects/lurkr/"}]}]}</script>
+<script>
+(function () {
+  var d = document.documentElement;
+  var theme = 'dark';
+  try {
+    var stored = localStorage.getItem('rz-theme');
+    if (stored === 'light' || stored === 'dark') {
+      theme = stored;
+    } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+      theme = 'light';
+    }
+  } catch (e) {
+    try {
+      if (window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+    } catch (e2) {}
+  }
+  d.setAttribute('data-theme', theme);
+  d.style.colorScheme = theme;
+  d.classList.add('js');
+  try {
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f5f4f0' : '#000000');
+  } catch (e) {}
+  try {
+    if (sessionStorage.getItem('rz_seen') === '1') d.classList.add('rz-seen');
+  } catch (e) {}
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rz-reduced');
+  } catch (e) {}
+})();
+</script>
+<style>
+  html { background: #000; color-scheme: dark; }
+  body { margin: 0; background: #000; color: #f5f5f2; }
+  html[data-theme="light"] { background: #f5f4f0; color-scheme: light; }
+  html[data-theme="light"] body { background: #f5f4f0; color: #171717; }
+  .preloader { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #000; }
+  html:not(.js) .preloader, html.rz-seen .preloader { display: none; }
+  .preloader__inner { width: min(100% - 48px, 420px); }
+  .preloader__mark { font-family: Georgia, serif; font-size: 72px; line-height: .9; color: #f5f5f2; }
+  .preloader__mark span { color: #ff3b30; }
+  .preloader__name { margin: 12px 0 40px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
+  .preloader__status { margin: 0 0 12px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
+  .preloader__track { height: 1px; background: #292929; overflow: hidden; }
+  .preloader__track span { display: block; height: 100%; width: 0; background: #c0c0c0; transition: width .5s cubic-bezier(.22,1,.36,1); }
+  html[data-theme="light"] .preloader { background: #f5f4f0; }
+  html[data-theme="light"] .preloader__mark { color: #171717; }
+  html[data-theme="light"] .preloader__name,
+  html[data-theme="light"] .preloader__status { color: #77746f; }
+  html[data-theme="light"] .preloader__track { background: #dedcd5; }
+  html[data-theme="light"] .preloader__track span { background: #777777; }
+</style>
+</head>
+<body class="page-case" data-page="work">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<svg class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 20 20"><path d="M17 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></symbol>
+</svg>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__inner">
+    <div class="preloader__mark">R<span>.</span>Z</div>
+    <p class="preloader__name">Rohan.Zes</p>
+    <p class="preloader__status" id="preloader-status">Initializing experience</p>
+    <div class="preloader__track"><span id="preloader-bar"></span></div>
+  </div>
+</div>
+
+<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="wordmark" href="../../index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
+
+    <nav class="site-nav" aria-label="Primary">
+      <a class="site-nav__link is-active" href="../../projects/" aria-current="page">Projects</a><a class="site-nav__link" href="../../about.html">About</a><a class="site-nav__link" href="../../expertise.html">Expertise</a><a class="site-nav__link" href="../../journey.html">Journey</a><a class="site-nav__link" href="../../contact.html">Contact</a>
+    </nav>
+
+    <div class="site-header__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+        <svg class="icon theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M15.8 4.2l-1.4 1.4M5.6 14.4l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>
+        <svg class="icon theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 12.2A6.6 6.6 0 0 1 7.8 4a6.8 6.8 0 1 0 8.2 8.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="search-trigger" type="button" data-open-palette aria-label="Search the site (Command K)">
+        <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+        <span class="search-trigger__label">Search</span>
+        <kbd class="kbd">⌘K</kbd>
+      </button>
+      <a class="btn btn--primary btn--small header-cta" href="../../contact.html">Let's talk <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      <button class="menu-trigger" type="button" data-open-menu aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+
+<article class="case">
+  <div class="container">
+    <nav class="breadcrumb case__crumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../projects/">Projects</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Lurkr</span>
+    </nav>
+
+    <header class="case__hero">
+      <p class="section-label">Security <span aria-hidden="true">·</span> 2026 <span aria-hidden="true">·</span> Live</p>
+      <h1>Lurkr</h1>
+      <div class="case__hero-grid">
+        <p class="case__summary">One scan for URL phishing, SSL, breach exposure and browser version.</p>
+        <div class="case__links"><a class="btn btn--primary btn--small" href="https://lurkr-bsr.vercel.app" target="_blank" rel="noopener noreferrer">Visit live <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a class="btn btn--ghost btn--small" href="https://github.com/RohanKodesss/Lurkr" target="_blank" rel="noopener noreferrer">View source <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></div>
+      </div>
+    </header>
+
+    <dl class="case__meta">
+
+        <div><dt>Role</dt><dd>Solo builder</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Status</dt><dd>Live</dd></div>
+        <div><dt>Stack</dt><dd>Python, Flask, JavaScript, XposedOrNot API, SQLite, Vercel</dd></div>
+    </dl>
+
+    <div class="case__visual">
+      <figure class="project-visual ">
+      <div class="project-visual__frame">
+        <img src="../../assets/img/projects/lurkr.jpg" alt="The Lurkr home page with a security scanner and four live signal panels." width="1440" height="1000" loading="eager" fetchpriority="high" decoding="async">
+      </div>
+      <figcaption>Lurkr, live at lurkr-bsr.vercel.app.</figcaption>
+    </figure>
+    </div>
+
+    <div class="case__layout">
+      <aside class="case__rail" aria-label="On this page">
+        <p class="section-label">On this page</p>
+        <nav>
+          <a href="#problem" data-case-link="problem">The problem</a><a href="#objectives" data-case-link="objectives">What it had to do</a><a href="#contribution" data-case-link="contribution">My part</a><a href="#architecture" data-case-link="architecture">How it is put together</a><a href="#build" data-case-link="build">The parts that mattered</a><a href="#challenges" data-case-link="challenges">What was hard</a><a href="#decisions" data-case-link="decisions">What I chose instead</a><a href="#outcomes" data-case-link="outcomes">What it does now</a><a href="#lessons" data-case-link="lessons">What I would carry forward</a><a href="#limits" data-case-link="limits">What this is not</a>
+        </nav>
+        <div class="case__rail-foot">
+          <span>Written November 2026</span>
+          <button class="copy-btn copy-btn--small" type="button" data-copy-link><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="6" y="6" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M4 12V4h8" fill="none" stroke="currentColor" stroke-width="1.3"/></svg> <span>Copy link</span></button>
+        </div>
+      </aside>
+
+      <div class="case__body">
+
+        <section class="case-section" id="problem">
+          <p class="section-label">01 / Problem</p>
+          <h2>The problem</h2>
+          <p class="case-lead">Checking digital safety usually means juggling separate tools for URLs, breaches, certificates and browser updates. Most people skip it.</p>
+        </section>
+        <section class="case-section" id="objectives">
+          <p class="section-label">02 / Objectives</p>
+          <h2>What it had to do</h2>
+          <ul class="number-list"><li><span>01</span><p>Put four checks behind one form.</p></li><li><span>02</span><p>Explain each finding in plain language.</p></li><li><span>03</span><p>Keep scan history ephemeral by default.</p></li><li><span>04</span><p>Fail one module without failing the whole scan.</p></li></ul>
+        </section>
+        <section class="case-section" id="contribution">
+          <p class="section-label">03 / Contribution</p>
+          <h2>My part</h2>
+          <div class="callout"><p>Solo builder: product, Flask backend, checks, scoring and interface.</p></div>
+        </section>
+        <section class="case-section" id="architecture">
+          <p class="section-label">04 / Architecture</p>
+          <h2>How it is put together</h2>
+          <ol class="architecture-list"><li><span>01</span><p>Vanilla HTML, CSS and JavaScript frontend with no build step.</p></li><li><span>02</span><p>Flask route POST /check orchestrates the modules.</p></li><li><span>03</span><p>URL checks use regex heuristics and TLS certificate inspection.</p></li><li><span>04</span><p>Email checks query XposedOrNot with a timeout and a fallback.</p></li><li><span>05</span><p>Browser check compares the client version against a benchmark.</p></li><li><span>06</span><p>Score engine applies fixed deductions from 100.</p></li><li><span>07</span><p>Recent scans live in a collections.deque in RAM; SQLite is optional.</p></li></ol>
+        </section>
+        <section class="case-section" id="build">
+          <p class="section-label">05 / Build notes</p>
+          <h2>The parts that mattered</h2>
+          <div class="build-grid">
+        <article class="build-card">
+          <h3>Independent modules</h3>
+          <p>Each check is wrapped so a slow breach API or a failed certificate lookup returns unavailable instead of breaking the request.</p>
+        </article>
+        <article class="build-card">
+          <h3>Explainable score</h3>
+          <p>The score starts at 100 and subtracts fixed amounts for phishing patterns, invalid certificates, HTTP, breach exposure and outdated browsers. The deductions are visible.</p>
+        </article>
+        <article class="build-card">
+          <h3>Privacy-first history</h3>
+          <p>The default history is an in-memory deque capped at 20 scans. It disappears on restart or when the user flushes it.</p>
+        </article></div>
+        </section>
+        <section class="case-section" id="challenges">
+          <p class="section-label">06 / Challenges</p>
+          <h2>What was hard</h2>
+          <div class="build-grid build-grid--two">
+        <article class="build-card">
+          <h3>False confidence</h3>
+          <p>A clean score can read as a guarantee. The interface has to frame the result as a set of checks, not a verdict.</p>
+        </article>
+        <article class="build-card">
+          <h3>External API latency</h3>
+          <p>The breach lookup is the slowest and least predictable module. A timeout and a neutral score contribution keep the rest of the scan useful.</p>
+        </article>
+        <article class="build-card">
+          <h3>Evidence next to the score</h3>
+          <p>The first version summarised too much. The useful version puts the reason and the fix beside each check.</p>
+        </article></div>
+        </section>
+        <section class="case-section" id="decisions">
+          <p class="section-label">07 / Decisions</p>
+          <h2>What I chose instead</h2>
+          <div class="build-grid build-grid--two">
+        <article class="build-card build-card--accent">
+          <h3>Per-check reasons</h3>
+          <p>Every result carries a status, a reason and a recommendation, so the score is inspectable.</p>
+        </article>
+        <article class="build-card build-card--accent">
+          <h3>Graceful fallback</h3>
+          <p>A failed module reports unavailable and contributes zero deductions rather than a false positive.</p>
+        </article>
+        <article class="build-card build-card--accent">
+          <h3>Explicit privacy copy</h3>
+          <p>The interface says the cache is in RAM and flushable, instead of implying that nothing is stored.</p>
+        </article></div>
+        </section>
+        <section class="case-section" id="outcomes">
+          <p class="section-label">08 / Outcomes</p>
+          <h2>What it does now</h2>
+          <ul class="plain-list plain-list--large"><li>Live at lurkr-bsr.vercel.app.</li><li>A single scan returns four checks and a 0 to 100 score.</li><li>The code and the API contract are public.</li></ul>
+        </section>
+        <section class="case-section" id="lessons">
+          <p class="section-label">09 / Lessons</p>
+          <h2>What I would carry forward</h2>
+          <ul class="quote-list"><li>A security tool has to show its work.</li><li>The privacy story is part of the interface.</li><li>A narrow rule-based tool can be more useful than a broad model.</li></ul>
+        </section>
+        <section class="case-section" id="limits">
+          <p class="section-label">10 / Limits</p>
+          <h2>What this is not</h2>
+          <div class="limits"><ul class="plain-list"><li>The checks are heuristics and external lookups, not a penetration test.</li><li>A clean result does not prove a site or an email is safe.</li><li>The SQLite history is optional and not a multi-user audit log.</li></ul></div>
+        </section>
+
+        <div class="case__end">
+          <p class="section-label">End of case study</p>
+          <p>One scan for URL phishing, SSL, breach exposure and browser version.</p>
+          <div class="case__end-actions">
+            <a class="btn btn--primary" href="../../contact.html">Talk about this work <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+            <a class="btn btn--ghost" href="../../projects/">All projects</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<nav class="project-pager" aria-label="Project navigation">
+
+    <a class="project-pager__link project-pager__link--previous" href="../../projects/smartpill/">
+      <span class="project-pager__direction">Previous <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M17 10H4M9 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+      <span class="project-pager__title">SmartPill</span>
+      <span class="project-pager__meta">Health <span aria-hidden="true">·</span> 2026</span>
+    </a>
+
+    <a class="project-pager__link project-pager__link--next" href="../../projects/repoquest/">
+      <span class="project-pager__direction">Next <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+      <span class="project-pager__title">RepoQuest</span>
+      <span class="project-pager__meta">AI and data <span aria-hidden="true">·</span> 2026</span>
+    </a>
+  </nav>
+
+<section class="section section--related">
+    <div class="container">
+
+<div class="section-head section-head--left" data-reveal>
+  <div>
+    <p class="section-label">Keep reading</p>
+    <h2 class="section-title">More work</h2>
+  </div>
+
+</div>
+      <div class="related-grid">
+        <a class="related-card" href="../../projects/ghost-data/">
+              <span class="related-card__meta">AI and data · 2026</span>
+              <span class="related-card__title">Ghost Data</span>
+              <span class="related-card__summary">A deletion-audit pipeline that checks whether personal data is actually gone, not just marked deleted.</span>
+              <span class="related-card__arrow"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+            </a><a class="related-card" href="../../projects/smartpill/">
+              <span class="related-card__meta">Health · 2026</span>
+              <span class="related-card__title">SmartPill</span>
+              <span class="related-card__summary">A full-stack health workspace for medications, schedules, adherence and records.</span>
+              <span class="related-card__arrow"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+            </a><a class="related-card" href="../../projects/repoquest/">
+              <span class="related-card__meta">AI and data · 2026</span>
+              <span class="related-card__title">RepoQuest</span>
+              <span class="related-card__summary">A public GitHub repository, explored as a short text adventure.</span>
+              <span class="related-card__arrow"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></span>
+            </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__top">
+      <div class="site-footer__invite">
+        <p class="section-label">Next</p>
+        <h2>Let's build<br>something.</h2>
+        <a class="btn btn--dark" href="../../contact.html">Start a conversation <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      </div>
+
+      <div class="site-footer__columns">
+        <div>
+          <p class="site-footer__heading">Pages</p>
+          <ul class="site-footer__list">
+            <li><a href="../../projects/">Projects</a></li><li><a href="../../about.html">About</a></li><li><a href="../../expertise.html">Expertise</a></li><li><a href="../../journey.html">Journey</a></li><li><a href="../../contact.html">Contact</a></li>
+            <li><a href="../../lab.html">Lab</a></li><li><a href="../../journal.html">Journal</a></li><li><a href="../../resources.html">Resources</a></li><li><a href="../../now.html">Now</a></li><li><a href="../../resume.html">Résumé</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__heading">Elsewhere</p>
+          <ul class="site-footer__list">
+            <li><a href="https://github.com/RohanKodesss" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="https://www.linkedin.com/in/rohan-kodess" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="https://www.instagram.com/rohanzes.core" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li><li><a href="mailto:devrohanzes@gmail.com">Email <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 15 15 5M6 5h9v9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer__heading">Now</p>
+          <p class="site-footer__note">Open to work and collaborations. Based in India.</p>
+          <p class="site-footer__note">I read everything. I usually reply within a day or two.</p>
+          <a class="site-footer__email" href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="site-footer__meta">
+      <span>© 2026 Rohan.Zes</span>
+      <span>Built by hand. No templates.</span>
+      <span>Press <kbd class="kbd">⌘K</kbd> to search</span>
+    </div>
+
+    <div class="site-footer__word" aria-hidden="true">Rohan<span>.</span>Zes</div>
+  </div>
+</footer>
+
+<div class="scroll-progress" aria-hidden="true"><span data-scroll-progress></span></div>
+<button class="to-top" type="button" data-to-top aria-label="Back to top"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
+
+<dialog class="palette" id="palette" aria-labelledby="palette-title">
+  <div class="palette__panel">
+    <h2 class="sr-only" id="palette-title">Search Rohan.Zes</h2>
+    <div class="palette__search">
+      <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
+      <input id="palette-input" type="search" placeholder="Search pages, projects, writing, resources" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="palette-results" aria-autocomplete="list" />
+      <kbd class="kbd">esc</kbd>
+    </div>
+    <div class="palette__results" id="palette-results" role="listbox" aria-label="Search results"></div>
+    <div class="palette__foot">
+      <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> navigate</span>
+      <span><kbd class="kbd">↵</kbd> open</span>
+      <span><kbd class="kbd">esc</kbd> close</span>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="menu-dialog" id="menu" aria-labelledby="menu-title">
+  <div class="menu-dialog__inner">
+    <div class="menu-dialog__top">
+      <a class="wordmark" href="../../index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
+      <div class="menu-dialog__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M15.8 4.2l-1.4 1.4M5.6 14.4l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>
+          <svg class="icon theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 12.2A6.6 6.6 0 0 1 7.8 4a6.8 6.8 0 1 0 8.2 8.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="menu-dialog__close" type="button" data-close-menu aria-label="Close menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+      </div>
+    </div>
+    <h2 class="sr-only" id="menu-title">All pages</h2>
+    <nav class="menu-dialog__nav" aria-label="All pages">
+      <a href="../../projects/" style="--i:0"><span>Projects</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../about.html" style="--i:1"><span>About</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../expertise.html" style="--i:2"><span>Expertise</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../journey.html" style="--i:3"><span>Journey</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../contact.html" style="--i:4"><span>Contact</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../lab.html" style="--i:5"><span>Lab</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../journal.html" style="--i:6"><span>Journal</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../resources.html" style="--i:7"><span>Resources</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../now.html" style="--i:8"><span>Now</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="../../resume.html" style="--i:9"><span>Résumé</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+    </nav>
+    <div class="menu-dialog__foot">
+      <a href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com</a>
+      <div>
+        <a href="https://github.com/RohanKodesss" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/rohan-kodess" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/rohanzes.core" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="quickview" id="quickview" aria-labelledby="quickview-title">
+  <div class="quickview__panel">
+    <button class="quickview__close" type="button" data-close-quickview aria-label="Close quick view"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+    <div id="quickview-body"></div>
+  </div>
+</dialog>
+<script src="../../assets/js/site-data.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+<script>
+setTimeout(function () {
+  var d = document.documentElement;
+  if (!d.classList.contains('rz-ready')) {
+    d.classList.add('rz-ready', 'rz-seen');
+    document.body.classList.add('is-ready');
+    var p = document.getElementById('preloader');
+    if (p) p.remove();
+  }
+}, 4500);
+</script>
+</body>
+</html>

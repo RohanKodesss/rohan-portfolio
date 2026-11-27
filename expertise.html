@@ -6,9 +6,9 @@
 <title>Expertise | Rohan.Zes</title>
 <meta name="description" content="The languages, frameworks, data stores, AI tools and deployment platforms Rohan actually uses, grouped by the work they do.">
 <meta name="author" content="Rohan Kumar">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#000000" id="theme-color">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://rohan-portfolio.vercel.app/expertise.html">
+<link rel="canonical" href="https://rohan-zes.run-on.dev/expertise.html">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
@@ -16,24 +16,45 @@
 <meta property="og:site_name" content="Rohan.Zes">
 <meta property="og:title" content="Expertise | Rohan.Zes">
 <meta property="og:description" content="The languages, frameworks, data stores, AI tools and deployment platforms Rohan actually uses, grouped by the work they do.">
-<meta property="og:url" content="https://rohan-portfolio.vercel.app/expertise.html">
-<meta property="og:image" content="https://rohan-portfolio.vercel.app/assets/img/og.jpg">
+<meta property="og:url" content="https://rohan-zes.run-on.dev/expertise.html">
+<meta property="og:image" content="https://rohan-zes.run-on.dev/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Expertise | Rohan.Zes">
 <meta name="twitter:description" content="The languages, frameworks, data stores, AI tools and deployment platforms Rohan actually uses, grouped by the work they do.">
-<meta name="twitter:image" content="https://rohan-portfolio.vercel.app/assets/img/og.jpg">
+<meta name="twitter:image" content="https://rohan-zes.run-on.dev/assets/img/og.jpg">
 
 <link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 
 <script>
 (function () {
   var d = document.documentElement;
+  var theme = 'dark';
+  try {
+    var stored = localStorage.getItem('rz-theme');
+    if (stored === 'light' || stored === 'dark') {
+      theme = stored;
+    } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+      theme = 'light';
+    }
+  } catch (e) {
+    try {
+      if (window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+    } catch (e2) {}
+  }
+  d.setAttribute('data-theme', theme);
+  d.style.colorScheme = theme;
   d.classList.add('js');
+  try {
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f5f4f0' : '#000000');
+  } catch (e) {}
   try {
     if (sessionStorage.getItem('rz_seen') === '1') d.classList.add('rz-seen');
   } catch (e) {}
@@ -45,15 +66,23 @@
 <style>
   html { background: #000; color-scheme: dark; }
   body { margin: 0; background: #000; color: #f5f5f2; }
+  html[data-theme="light"] { background: #f5f4f0; color-scheme: light; }
+  html[data-theme="light"] body { background: #f5f4f0; color: #171717; }
   .preloader { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #000; }
   html:not(.js) .preloader, html.rz-seen .preloader { display: none; }
   .preloader__inner { width: min(100% - 48px, 420px); }
   .preloader__mark { font-family: Georgia, serif; font-size: 72px; line-height: .9; color: #f5f5f2; }
-  .preloader__mark span { color: #c0c0c0; }
+  .preloader__mark span { color: #ff3b30; }
   .preloader__name { margin: 12px 0 40px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
   .preloader__status { margin: 0 0 12px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
   .preloader__track { height: 1px; background: #292929; overflow: hidden; }
   .preloader__track span { display: block; height: 100%; width: 0; background: #c0c0c0; transition: width .5s cubic-bezier(.22,1,.36,1); }
+  html[data-theme="light"] .preloader { background: #f5f4f0; }
+  html[data-theme="light"] .preloader__mark { color: #171717; }
+  html[data-theme="light"] .preloader__name,
+  html[data-theme="light"] .preloader__status { color: #77746f; }
+  html[data-theme="light"] .preloader__track { background: #dedcd5; }
+  html[data-theme="light"] .preloader__track span { background: #777777; }
 </style>
 </head>
 <body class="page-expertise" data-page="expertise">
@@ -79,10 +108,14 @@
     <a class="wordmark" href="index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
 
     <nav class="site-nav" aria-label="Primary">
-      <a class="site-nav__link" href="work.html">Work</a><a class="site-nav__link" href="about.html">About</a><a class="site-nav__link is-active" href="expertise.html" aria-current="page">Expertise</a><a class="site-nav__link" href="journey.html">Journey</a><a class="site-nav__link" href="contact.html">Contact</a>
+      <a class="site-nav__link" href="projects/">Projects</a><a class="site-nav__link" href="about.html">About</a><a class="site-nav__link is-active" href="expertise.html" aria-current="page">Expertise</a><a class="site-nav__link" href="journey.html">Journey</a><a class="site-nav__link" href="contact.html">Contact</a>
     </nav>
 
     <div class="site-header__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+        <svg class="icon theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M15.8 4.2l-1.4 1.4M5.6 14.4l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>
+        <svg class="icon theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 12.2A6.6 6.6 0 0 1 7.8 4a6.8 6.8 0 1 0 8.2 8.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </button>
       <button class="search-trigger" type="button" data-open-palette aria-label="Search the site (Command K)">
         <svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m13 13 4 4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg>
         <span class="search-trigger__label">Search</span>
@@ -264,7 +297,7 @@
         <div>
           <p class="site-footer__heading">Pages</p>
           <ul class="site-footer__list">
-            <li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="expertise.html">Expertise</a></li><li><a href="journey.html">Journey</a></li><li><a href="contact.html">Contact</a></li>
+            <li><a href="projects/">Projects</a></li><li><a href="about.html">About</a></li><li><a href="expertise.html">Expertise</a></li><li><a href="journey.html">Journey</a></li><li><a href="contact.html">Contact</a></li>
             <li><a href="lab.html">Lab</a></li><li><a href="journal.html">Journal</a></li><li><a href="resources.html">Resources</a></li><li><a href="now.html">Now</a></li><li><a href="resume.html">Résumé</a></li>
           </ul>
         </div>
@@ -318,11 +351,17 @@
   <div class="menu-dialog__inner">
     <div class="menu-dialog__top">
       <a class="wordmark" href="index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
-      <button class="menu-dialog__close" type="button" data-close-menu aria-label="Close menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+      <div class="menu-dialog__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <svg class="icon theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M15.8 4.2l-1.4 1.4M5.6 14.4l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/></svg>
+          <svg class="icon theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 12.2A6.6 6.6 0 0 1 7.8 4a6.8 6.8 0 1 0 8.2 8.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="menu-dialog__close" type="button" data-close-menu aria-label="Close menu"><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 5l10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></button>
+      </div>
     </div>
     <h2 class="sr-only" id="menu-title">All pages</h2>
     <nav class="menu-dialog__nav" aria-label="All pages">
-      <a href="work.html" style="--i:0"><span>Work</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="about.html" style="--i:1"><span>About</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="expertise.html" style="--i:2"><span>Expertise</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="journey.html" style="--i:3"><span>Journey</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="contact.html" style="--i:4"><span>Contact</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="lab.html" style="--i:5"><span>Lab</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="journal.html" style="--i:6"><span>Journal</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="resources.html" style="--i:7"><span>Resources</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="now.html" style="--i:8"><span>Now</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="resume.html" style="--i:9"><span>Résumé</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
+      <a href="projects/" style="--i:0"><span>Projects</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="about.html" style="--i:1"><span>About</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="expertise.html" style="--i:2"><span>Expertise</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="journey.html" style="--i:3"><span>Journey</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="contact.html" style="--i:4"><span>Contact</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="lab.html" style="--i:5"><span>Lab</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="journal.html" style="--i:6"><span>Journal</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="resources.html" style="--i:7"><span>Resources</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="now.html" style="--i:8"><span>Now</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a><a href="resume.html" style="--i:9"><span>Résumé</span><svg class="icon " viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square"/></svg></a>
     </nav>
     <div class="menu-dialog__foot">
       <a href="mailto:devrohanzes@gmail.com">devrohanzes@gmail.com</a>

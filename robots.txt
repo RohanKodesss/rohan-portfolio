@@ -3,4 +3,4 @@ Allow: /
 Disallow: /classic/
 Disallow: /docs/
 
-Sitemap: https://rohan-portfolio.vercel.app/sitemap.xml
+Sitemap: https://rohan-zes.run-on.dev/sitemap.xml

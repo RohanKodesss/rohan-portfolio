@@ -1,121 +1,115 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rohan-portfolio.vercel.app/</loc>
+    <loc>https://rohan-zes.run-on.dev/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/work.html</loc>
+    <loc>https://rohan-zes.run-on.dev/projects/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/about.html</loc>
+    <loc>https://rohan-zes.run-on.dev/about.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/expertise.html</loc>
+    <loc>https://rohan-zes.run-on.dev/expertise.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/journey.html</loc>
+    <loc>https://rohan-zes.run-on.dev/journey.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/lab.html</loc>
+    <loc>https://rohan-zes.run-on.dev/lab.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/journal.html</loc>
+    <loc>https://rohan-zes.run-on.dev/journal.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/resources.html</loc>
+    <loc>https://rohan-zes.run-on.dev/resources.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/now.html</loc>
+    <loc>https://rohan-zes.run-on.dev/now.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/contact.html</loc>
+    <loc>https://rohan-zes.run-on.dev/contact.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/resume.html</loc>
-    <lastmod>2026-11-27</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://rohan-portfolio.vercel.app/work/ghost-data.html</loc>
+    <loc>https://rohan-zes.run-on.dev/projects/ghost-data/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/work/smartpill.html</loc>
+    <loc>https://rohan-zes.run-on.dev/projects/smartpill/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/work/lurkr.html</loc>
+    <loc>https://rohan-zes.run-on.dev/projects/lurkr/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/work/repoquest.html</loc>
+    <loc>https://rohan-zes.run-on.dev/projects/repoquest/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/work/inkloom.html</loc>
+    <loc>https://rohan-zes.run-on.dev/projects/inkloom/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/work/billnest.html</loc>
+    <loc>https://rohan-zes.run-on.dev/projects/billnest/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/journal/evidence-over-claims.html</loc>
+    <loc>https://rohan-zes.run-on.dev/journal/evidence-over-claims.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/journal/interface-is-architecture.html</loc>
+    <loc>https://rohan-zes.run-on.dev/journal/interface-is-architecture.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://rohan-portfolio.vercel.app/journal/small-tools-sharp-edges.html</loc>
+    <loc>https://rohan-zes.run-on.dev/journal/small-tools-sharp-edges.html</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

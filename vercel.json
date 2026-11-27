@@ -3,6 +3,10 @@
   "framework": null,
   "buildCommand": "node scripts/build.mjs",
   "outputDirectory": ".",
+  "redirects": [
+    { "source": "/work.html", "destination": "/projects/", "permanent": true },
+    { "source": "/work/:slug.html", "destination": "/projects/:slug/", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",

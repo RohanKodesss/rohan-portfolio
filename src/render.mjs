@@ -30,7 +30,9 @@ export const icon = (name, className = '') => {
     instagram: '<rect x="2.5" y="2.5" width="15" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="14.5" cy="5.5" r="1" fill="currentColor"/>',
     terminal: '<rect x="2.5" y="3.5" width="15" height="13" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="m5 7 3 3-3 3M10 13h4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>',
     plus: '<path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.3"/>',
-    'chevron-down': '<path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>'
+    'chevron-down': '<path d="m5 8 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>',
+    sun: '<circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4M14.4 14.4l1.4 1.4M15.8 4.2l-1.4 1.4M5.6 14.4l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="square"/>',
+    moon: '<path d="M16 12.2A6.6 6.6 0 0 1 7.8 4a6.8 6.8 0 1 0 8.2 8.2Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>'
   };
 
   return `<svg class="icon ${className}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">${icons[name] || ''}</svg>`;
@@ -69,6 +71,10 @@ export const header = (active = '', base = '') => `
     </nav>
 
     <div class="site-header__actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+        ${icon('sun', 'theme-toggle__icon theme-toggle__icon--sun')}
+        ${icon('moon', 'theme-toggle__icon theme-toggle__icon--moon')}
+      </button>
       <button class="search-trigger" type="button" data-open-palette aria-label="Search the site (Command K)">
         ${icon('search')}
         <span class="search-trigger__label">Search</span>
@@ -158,7 +164,13 @@ export const overlays = (base = '') => `
   <div class="menu-dialog__inner">
     <div class="menu-dialog__top">
       <a class="wordmark" href="${base}index.html" aria-label="Rohan.Zes, home">Rohan<span class="wordmark__dot">.</span>Zes</a>
-      <button class="menu-dialog__close" type="button" data-close-menu aria-label="Close menu">${icon('close')}</button>
+      <div class="menu-dialog__actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          ${icon('sun', 'theme-toggle__icon theme-toggle__icon--sun')}
+          ${icon('moon', 'theme-toggle__icon theme-toggle__icon--moon')}
+        </button>
+        <button class="menu-dialog__close" type="button" data-close-menu aria-label="Close menu">${icon('close')}</button>
+      </div>
     </div>
     <h2 class="sr-only" id="menu-title">All pages</h2>
     <nav class="menu-dialog__nav" aria-label="All pages">
@@ -202,14 +214,17 @@ export const layout = ({
   ogType = 'website',
   noindex = false,
   title = '',
-  description = ''
+  description = '',
+  ogImage = '',
+  ogImageWidth = 1200,
+  ogImageHeight = 630
 }) => {
   const meta = pages[page] || pages.home;
   const pageTitle = title || meta.title;
   const pageDescription = description || meta.description;
   const fullTitle = pageTitle.includes('Rohan.Zes') ? pageTitle : `${pageTitle} | Rohan.Zes`;
   const canonical = `${site.url}/${path}`.replace(/\/+$/, '/');
-  const ogImage = `${site.url}/assets/img/og.jpg`;
+  const socialImage = ogImage || `${site.url}/assets/img/og.jpg`;
 
   return `<!DOCTYPE html>
 <html lang="en" data-base="${base}">
@@ -219,7 +234,7 @@ export const layout = ({
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(pageDescription)}">
 <meta name="author" content="${esc(site.fullName)}">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#000000" id="theme-color">
 ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow">'}
 <link rel="canonical" href="${canonical}">
 <link rel="icon" href="${base}assets/img/favicon.svg" type="image/svg+xml">
@@ -230,23 +245,44 @@ ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robo
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(pageDescription)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${ogImage}">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="${socialImage}">
+<meta property="og:image:width" content="${ogImageWidth}">
+<meta property="og:image:height" content="${ogImageHeight}">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(fullTitle)}">
 <meta name="twitter:description" content="${esc(pageDescription)}">
-<meta name="twitter:image" content="${ogImage}">
+<meta name="twitter:image" content="${socialImage}">
 
 <link rel="preload" href="${base}assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${base}assets/fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base}assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${base}assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${base}assets/css/site.css">
 ${structuredData ? `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>` : ''}
 <script>
 (function () {
   var d = document.documentElement;
+  var theme = 'dark';
+  try {
+    var stored = localStorage.getItem('rz-theme');
+    if (stored === 'light' || stored === 'dark') {
+      theme = stored;
+    } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+      theme = 'light';
+    }
+  } catch (e) {
+    try {
+      if (window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+    } catch (e2) {}
+  }
+  d.setAttribute('data-theme', theme);
+  d.style.colorScheme = theme;
   d.classList.add('js');
+  try {
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'light' ? '#f5f4f0' : '#000000');
+  } catch (e) {}
   try {
     if (sessionStorage.getItem('rz_seen') === '1') d.classList.add('rz-seen');
   } catch (e) {}
@@ -258,15 +294,23 @@ ${structuredData ? `<script type="application/ld+json">${JSON.stringify(structur
 <style>
   html { background: #000; color-scheme: dark; }
   body { margin: 0; background: #000; color: #f5f5f2; }
+  html[data-theme="light"] { background: #f5f4f0; color-scheme: light; }
+  html[data-theme="light"] body { background: #f5f4f0; color: #171717; }
   .preloader { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: #000; }
   html:not(.js) .preloader, html.rz-seen .preloader { display: none; }
   .preloader__inner { width: min(100% - 48px, 420px); }
   .preloader__mark { font-family: Georgia, serif; font-size: 72px; line-height: .9; color: #f5f5f2; }
-  .preloader__mark span { color: #c0c0c0; }
+  .preloader__mark span { color: #ff3b30; }
   .preloader__name { margin: 12px 0 40px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .14em; text-transform: uppercase; }
   .preloader__status { margin: 0 0 12px; color: #858585; font: 12px/1.4 ui-monospace, monospace; letter-spacing: .1em; text-transform: uppercase; }
   .preloader__track { height: 1px; background: #292929; overflow: hidden; }
   .preloader__track span { display: block; height: 100%; width: 0; background: #c0c0c0; transition: width .5s cubic-bezier(.22,1,.36,1); }
+  html[data-theme="light"] .preloader { background: #f5f4f0; }
+  html[data-theme="light"] .preloader__mark { color: #171717; }
+  html[data-theme="light"] .preloader__name,
+  html[data-theme="light"] .preloader__status { color: #77746f; }
+  html[data-theme="light"] .preloader__track { background: #dedcd5; }
+  html[data-theme="light"] .preloader__track span { background: #777777; }
 </style>
 </head>
 <body class="${bodyClass}" data-page="${page}">
@@ -325,7 +369,7 @@ export const projectLinks = (project, base = '', { compact = false } = {}) => {
     );
   }
   links.push(
-    `<a class="text-link" href="${base}work/${project.slug}.html">Case study ${icon('arrow')}</a>`
+    `<a class="text-link" href="${base}projects/${project.slug}/">Case study ${icon('arrow')}</a>`
   );
   return `<div class="project-links${compact ? ' project-links--compact' : ''}">${links.join('')}</div>`;
 };
@@ -440,7 +484,7 @@ export const relatedProjects = (currentSlug, base = '') => {
       <div class="related-grid">
         ${related
           .map(
-            (project) => `<a class="related-card" href="${base}work/${project.slug}.html">
+            (project) => `<a class="related-card" href="${base}projects/${project.slug}/">
               <span class="related-card__meta">${esc(project.category)} · ${esc(project.year)}</span>
               <span class="related-card__title">${esc(project.title)}</span>
               <span class="related-card__summary">${esc(project.summary)}</span>
@@ -451,6 +495,28 @@ export const relatedProjects = (currentSlug, base = '') => {
       </div>
     </div>
   </section>`;
+};
+
+export const projectPager = (project, base = '') => {
+  const index = projects.findIndex((item) => item.slug === project.slug);
+  const previous = index > 0 ? projects[index - 1] : null;
+  const next = index > -1 && index < projects.length - 1 ? projects[index + 1] : null;
+
+  if (!previous && !next) return '';
+
+  const item = (entry, direction) => `
+    <a class="project-pager__link project-pager__link--${direction}" href="${base}projects/${entry.slug}/">
+      <span class="project-pager__direction">${direction === 'previous' ? 'Previous' : 'Next'} ${icon(
+        direction === 'previous' ? 'arrow-left' : 'arrow'
+      )}</span>
+      <span class="project-pager__title">${esc(entry.title)}</span>
+      <span class="project-pager__meta">${esc(entry.category)} <span aria-hidden="true">·</span> ${esc(entry.year)}</span>
+    </a>`;
+
+  return `<nav class="project-pager" aria-label="Project navigation">
+    ${previous ? item(previous, 'previous') : '<span class="project-pager__spacer" aria-hidden="true"></span>'}
+    ${next ? item(next, 'next') : '<span class="project-pager__spacer" aria-hidden="true"></span>'}
+  </nav>`;
 };
 
 export const structuredPerson = () => ({
@@ -491,7 +557,7 @@ export const structuredWork = (project, path) => ({
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-        { '@type': 'ListItem', position: 2, name: 'Work', item: `${site.url}/work.html` },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: `${site.url}/projects/` },
         { '@type': 'ListItem', position: 3, name: project.title, item: `${site.url}/${path}` }
       ]
     }

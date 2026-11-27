@@ -1,8 +1,8 @@
 # Critique
 
-> **Historical.** The rounds below record earlier light/dark "editorial" builds and are kept for
-> context. The current site is the dark "Modern Tech" system in `docs/design.md`: two static pages,
-> no theme toggle, no weave card, no React build.
+> **Historical.** The rounds below record earlier visual builds and are kept for context. The active
+> site is a multi-page static portfolio with Obsidian Luxe and Porcelain Luxe themes, selective
+> Hyper Red, self-hosted fonts and project case studies under `/projects/`. See `docs/design.md`.
 
 ## Round 3, hire-ready pass
 

@@ -49,6 +49,14 @@ for (const file of files) {
   if (html.includes('—')) issues.push(`${rel}: contains em dash`);
   if (html.includes('href="null"')) issues.push(`${rel}: contains null href`);
 
+  for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      JSON.parse(block[1]);
+    } catch {
+      issues.push(`${rel}: invalid JSON-LD JSON`);
+    }
+  }
+
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
   const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
   if (duplicates.length) issues.push(`${rel}: duplicate ids ${[...new Set(duplicates)].join(', ')}`);
@@ -68,7 +76,9 @@ for (const file of files) {
       continue;
     }
     const clean = url.split('?')[0].split('#')[0];
-    if (!existsSync(resolve(dir, clean))) issues.push(`${rel}: broken local link ${url}`);
+    const target = clean.startsWith('/') ? resolve(root, clean.slice(1)) : resolve(dir, clean);
+    const isDirectoryIndex = existsSync(join(target, 'index.html'));
+    if (!existsSync(target) && !isDirectoryIndex) issues.push(`${rel}: broken local link ${url}`);
   }
 
   for (const image of html.matchAll(/<img\b[^>]*>/g)) {
@@ -86,4 +96,32 @@ if (issues.length) {
   process.exitCode = 1;
 } else {
   console.log('No structural, link, metadata or duplicate-content issues found.');
+}
+
+const sitemap = readFileSync(join(root, 'sitemap.xml'), 'utf8');
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+const sitemapIssues = [];
+if (new Set(sitemapUrls).size !== sitemapUrls.length) sitemapIssues.push('sitemap.xml: duplicate URLs');
+for (const url of sitemapUrls) {
+  let pathname;
+  try {
+    pathname = new URL(url).pathname;
+  } catch {
+    sitemapIssues.push(`sitemap.xml: invalid URL ${url}`);
+    continue;
+  }
+  const relativePath = pathname.replace(/^\//, '') || 'index.html';
+  const target = resolve(root, relativePath);
+  if (!existsSync(target) && !existsSync(join(target, 'index.html'))) {
+    sitemapIssues.push(`sitemap.xml: URL has no emitted page ${url}`);
+  }
+}
+const robots = readFileSync(join(root, 'robots.txt'), 'utf8');
+if (!/Sitemap:\s*\S+/.test(robots)) sitemapIssues.push('robots.txt: missing sitemap declaration');
+console.log(`Checked ${sitemapUrls.length} sitemap URLs.`);
+if (sitemapIssues.length) {
+  console.log(sitemapIssues.join('\n'));
+  process.exitCode = 1;
+} else {
+  console.log('Sitemap URLs resolve to generated pages and robots.txt declares the sitemap.');
 }

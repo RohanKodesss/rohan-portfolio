@@ -48,10 +48,10 @@ const shot = async (name, path, options = {}) => {
 };
 
 await shot('home-1440', '', { viewport: true });
-await shot('work-1440', 'work.html');
+await shot('projects-1440', 'projects/');
 await shot('about-1440', 'about.html');
-await shot('case-ghost-1440', 'work/ghost-data.html', { viewport: true });
-await shot('case-smartpill-1440', 'work/smartpill.html');
+await shot('case-ghost-1440', 'projects/ghost-data/', { viewport: true });
+await shot('case-smartpill-1440', 'projects/smartpill/');
 await shot('expertise-1440', 'expertise.html');
 await shot('journey-1440', 'journey.html');
 await shot('lab-1440', 'lab.html');
@@ -65,14 +65,14 @@ await shot('resume-1440', 'resume.html');
 
 await page.setViewportSize({ width: 768, height: 1024 });
 await shot('home-768', '', { viewport: true });
-await shot('work-768', 'work.html');
-await shot('case-smartpill-768', 'work/smartpill.html');
+await shot('projects-768', 'projects/');
+await shot('case-smartpill-768', 'projects/smartpill/');
 await shot('contact-768', 'contact.html');
 
 await page.setViewportSize({ width: 390, height: 844 });
 await shot('home-390', '', { viewport: true });
-await shot('work-390', 'work.html');
-await shot('case-smartpill-390', 'work/smartpill.html');
+await shot('projects-390', 'projects/');
+await shot('case-smartpill-390', 'projects/smartpill/');
 await shot('journal-390', 'journal.html');
 await shot('contact-390', 'contact.html');
 await shot('resume-390', 'resume.html');
